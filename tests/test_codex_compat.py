@@ -180,6 +180,7 @@ class CodexCompatibilityTests(unittest.TestCase):
     def test_readme_images_exist(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         images = re.findall(r'src="([^"]+)"', text) + re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        images = [image for image in images if "://" not in image]
         self.assertTrue(images)
         for image in images:
             with self.subTest(image=image):
