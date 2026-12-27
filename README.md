@@ -1,10 +1,12 @@
 <div align="center">
 
+<img src="docs/assets/mascot.svg" width="180" alt="베레모를 쓰고 붓을 든 도트 캐릭터">
+
 # zhuzh
 
 ### AI가 만든 화면, 다 비슷하지 않나요?
 
-<p><img src="docs/assets/demo.gif" width="800" alt="도트 애니메이션. 베레모를 쓴 도깨비불이 빵집 화면에서 뻔한 문구, 헷갈리는 버튼, 똑같은 카드 세 곳을 짚는다. 이전 화면과 이후 화면을 나란히 놓고 붓질로 고치자 커서가 이후를 고르고, 고른 화면만 남는다."></p>
+[![소개 페이지](https://img.shields.io/badge/GitHub%20Pages-%EC%86%8C%EA%B0%9C%20%ED%8E%98%EC%9D%B4%EC%A7%80-D97757?style=for-the-badge&logo=github&logoColor=white)](https://rnqhstmd.github.io/zhuzh/)
 
 </div>
 
@@ -29,16 +31,6 @@ codex plugin add zhuzh@zhuzh
 ```
 
 있는 걸 고칠 때는 `redesign`, 새로 만들 때는 `design`을 부릅니다. Claude Code에서는 `/zhuzh:redesign`과 `/zhuzh:design`, Codex에서는 `$zhuzh:redesign`과 `$zhuzh:design`입니다.
-
-## 실제 결과
-
-플러그인 없이 "동네 베이커리 랜딩 페이지 만들어줘"라고 시킨 화면에 `/zhuzh:redesign AI 티만 줄여줘. 내용과 링크는 그대로`를 한 번 돌렸습니다.
-
-| 이전 | 이후 |
-|---|---|
-| ![AI가 처음 만든 빵집 화면. 제목 위 영문 문구, 기울어진 스티커, 큰 숫자 세 개, 흘러가는 띠, 이모지 카드 세 장이 있다](docs/assets/before.png) | ![zhuzh로 손본 화면. 같은 내용이 한국어 제목, 한 줄 문장, 고정된 목록으로 정리됐다](docs/assets/after.png) |
-
-제목 위 영문 문구와 스티커를 빼고, 큰 숫자 세 개는 한 줄로 줄였습니다. 흘러가던 띠는 멈춰 세우고, 이모지 카드 세 장은 목록으로 바꿨습니다. 메뉴와 가격, 영업시간, 링크 12개는 그대로입니다.
 
 ## 이렇게 씁니다
 
@@ -69,4 +61,4 @@ design                   새로 만든다
 
 ## 문서
 
-[사용 안내](docs/guide.md) · [유지보수](docs/codex-skill-maintenance.md) · [외부 규칙 출처와 라이선스](docs/guide.md#외부-규칙-출처와-라이선스) · [소개 페이지](https://rnqhstmd.github.io/zhuzh/)
+[사용 안내](docs/guide.md) · [유지보수](docs/codex-skill-maintenance.md) · [외부 규칙 출처와 라이선스](docs/guide.md#외부-규칙-출처와-라이선스)
