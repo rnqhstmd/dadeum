@@ -148,7 +148,7 @@ class CodexCompatibilityTests(unittest.TestCase):
                 self.assertEqual(frontmatter["name"], path.parent.name)
 
     def test_local_skill_links_resolve(self):
-        active_docs = [ROOT / "README.md", ROOT / "docs/codex-skill-maintenance.md",
+        active_docs = [ROOT / "README.md", ROOT / "docs/guide.md", ROOT / "docs/codex-skill-maintenance.md",
                        ROOT / "evals/README.md", ROOT / "evals/rubric.md"]
         active_docs.extend((ROOT / "skills").rglob("*.md"))
         active_docs.extend((ROOT / "agents").glob("*.md"))
@@ -174,10 +174,19 @@ class CodexCompatibilityTests(unittest.TestCase):
         self.assertIn(CLAUDE_COMMANDS, text)
         self.assertIn(CODEX_COMMANDS, text)
         self.assertIn("docs/codex-skill-maintenance.md", text)
+        self.assertIn("docs/guide.md", text)
         self.assertTrue((ROOT / "docs/codex-skill-maintenance.md").exists())
 
+    def test_readme_images_exist(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        images = re.findall(r'src="([^"]+)"', text) + re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        self.assertTrue(images)
+        for image in images:
+            with self.subTest(image=image):
+                self.assertTrue((ROOT / image).is_file())
+
     def test_public_maintenance_commands_do_not_use_machine_specific_paths(self):
-        paths = (ROOT / "README.md", ROOT / "docs/codex-skill-maintenance.md")
+        paths = (ROOT / "README.md", ROOT / "docs/codex-skill-maintenance.md", ROOT / "docs/guide.md")
         for path in paths:
             text = path.read_text(encoding="utf-8")
             with self.subTest(path=path.relative_to(ROOT)):

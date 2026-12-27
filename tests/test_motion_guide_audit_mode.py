@@ -45,7 +45,7 @@ ANCHORS = {
     "skills/design/DESIGN-TONE-ANCHOR.md": ("awesome-design-md",),
     "skills/creative-production/SKILL.md": ("MOTION.md", "fps"),
     "skills/creative-review/SKILL.md": ("MOTION.md",),
-    "README.md": ("MOTION.md", "점검 전용"),
+    "docs/guide.md": ("MOTION.md", "점검 전용"),
 }
 
 MOTION_CONSUMERS = (
@@ -137,11 +137,11 @@ class ReadFailureAndSlotContractTests(unittest.TestCase):
                 self.assertRegex(text, r"\]\((?:\.\./design/)?HOST-COMPAT\.md#질문-슬롯-산정표\)")
                 self.assertNotIn("최대 4문항", text)
 
-    def test_readme_scope_rule_matches_redesign(self) -> None:
-        readme = read_doc("README.md")
-        self.assertNotIn("점검·테스트만 원하면", readme)
-        self.assertIn("점검 전용", readme)
-        self.assertIn("이미 받은 브리프", readme)
+    def test_guide_scope_rule_matches_redesign(self) -> None:
+        guide = read_doc("docs/guide.md")
+        self.assertNotIn("점검·테스트만 원하면", guide)
+        self.assertIn("점검 전용", guide)
+        self.assertIn("이미 받은 브리프", guide)
 
 
 class ActiveSkillHostCompatTests(unittest.TestCase):
@@ -165,20 +165,10 @@ class ActiveSkillHostCompatTests(unittest.TestCase):
 
 
 class UserGuideSurfaceTests(unittest.TestCase):
-    def test_readme_examples_show_both_hosts(self) -> None:
-        text = read_doc("README.md")
-        assert_terms(
-            self,
-            text,
-            (
-                "/zhuzh:design",
-                "/zhuzh:redesign",
-                "$zhuzh:design",
-                "$zhuzh:redesign",
-                "MIT",
-                "Apache-2.0",
-            ),
-        )
+    def test_readme_and_guide_examples_show_both_hosts(self) -> None:
+        commands = ("/zhuzh:design", "/zhuzh:redesign", "$zhuzh:design", "$zhuzh:redesign")
+        assert_terms(self, read_doc("README.md"), (*commands, "docs/guide.md#외부-규칙-출처와-라이선스"))
+        assert_terms(self, read_doc("docs/guide.md"), (*commands, "MIT", "Apache-2.0"))
 
     def test_site_explains_both_entrypoints_for_both_hosts(self) -> None:
         text = read_doc("site/index.html")

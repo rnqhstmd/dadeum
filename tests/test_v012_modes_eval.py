@@ -352,11 +352,11 @@ class V012AnchorTests(unittest.TestCase):
         self.assertIn("재열람 기반 자체 검수", review)
         self.assertIn("선택 게이트 미통과", budget)
 
-    def test_readme_links_to_budget_strategy_and_eval_guides(self) -> None:
-        text = read_doc("README.md")
+    def test_guide_links_to_budget_strategy_and_eval_guides(self) -> None:
+        text = read_doc("docs/guide.md")
         for term in ("RUN-BUDGET.md", "evals/README.md", "DESIGN-IT-TWICE.md", "실행량"):
             with self.subTest(term=term):
-                self.assertTrue(term in text, f"README.md must contain {term!r}")
+                self.assertTrue(term in text, f"docs/guide.md must contain {term!r}")
 
 
 if __name__ == "__main__":

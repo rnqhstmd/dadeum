@@ -42,9 +42,11 @@ class CoreModeInterviewTests(unittest.TestCase):
                 self.assertIn("핵심 모드라서 질문을 줄이고 [가정]으로 채웠다", read_doc(relative_path))
 
     def test_readme_does_not_promise_single_round(self) -> None:
-        readme = read_doc("README.md")
-        self.assertNotIn("인터뷰 1라운드", readme)
-        self.assertNotIn("(전체 모드 기준)", readme)
+        for path in ("README.md", "docs/guide.md"):
+            text = read_doc(path)
+            with self.subTest(path=path):
+                self.assertNotIn("인터뷰 1라운드", text)
+                self.assertNotIn("(전체 모드 기준)", text)
 
     def test_core_does_not_force_a_new_direction_on_an_already_chosen_task(self) -> None:
         for relative_path, heading in (
