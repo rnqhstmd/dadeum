@@ -60,9 +60,9 @@ class DialogueRunnerTests(unittest.TestCase):
                 state = signals[min(index, len(signals) - 1)]
                 if state is not None:
                     # Mock the evaluator sidecar emitted by a model/tool adapter.
-                    nonce = prompt.split("ZHUZH_EVAL_NONCE=", 1)[1].splitlines()[0] if "ZHUZH_EVAL_NONCE=" in prompt else "old-runner"
-                    payload = {"protocol": "zhuzh-eval-dialogue/v1", "nonce": nonce, **state}
-                    (cwd / ".zhuzh-eval-state.json").write_text(json.dumps(payload), encoding="utf-8")
+                    nonce = prompt.split("DADEUM_EVAL_NONCE=", 1)[1].splitlines()[0] if "DADEUM_EVAL_NONCE=" in prompt else "old-runner"
+                    payload = {"protocol": "dadeum-eval-dialogue/v1", "nonce": nonce, **state}
+                    (cwd / ".dadeum-eval-state.json").write_text(json.dumps(payload), encoding="utf-8")
                 stream = [{"type": "thread.started", "thread_id": "same-session"},
                           {"type": "item.completed", "item": {"type": "agent_message", "text": "Done, no question."}}]
                 stream.extend(events or [])
@@ -251,9 +251,9 @@ class EvaluationScoreTests(unittest.TestCase):
 
 
 class AcceptanceFixtureTests(unittest.TestCase):
-    def test_all_25_acceptance_cases_are_valid_explicitly_unexecuted(self):
+    def test_all_acceptance_cases_are_valid_explicitly_unexecuted(self):
         cases = runner.load_scenarios(ROOT / "evals" / "dialogue-scenarios")
-        self.assertEqual({c["id"] for c in cases}, {f"T{i:02d}" for i in range(1, 26)})
+        self.assertEqual({c["id"] for c in cases}, {f"T{i:02d}" for i in range(1, 31)})
         for case in cases:
             with self.subTest(case=case["id"]):
                 self.assertIn("dialogue", case)

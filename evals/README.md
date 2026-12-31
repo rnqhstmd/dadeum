@@ -1,10 +1,10 @@
-# Zhuzh 평가 러너
+# Dadeum 평가 러너
 
 `run_eval.py`는 Codex CLI JSONL 이벤트와 파일 내용 해시를 기록한다. 대화 상태는 평가 전용 sidecar로 받고, 현재 질문에 정확히 대응하는 답만 전송한다. 표준 라이브러리만 사용한다.
 
 | 구성 | 역할 |
 |---|---|
-| `dialogue-scenarios/T01–T25*.json` | 기본 평가 모음. 대화 계약 수용 사례 25개 |
+| `dialogue-scenarios/T01–T30*.json` | 기본 평가 모음. 대화 계약 수용 사례 26개와 경로 판정 사례 4개(T26–T29) |
 | `anti-tell-scenarios/*.json` | 신규 제작·리디자인의 화면 교정 파일럿 2개 |
 | `scenarios/*.json` | 스키마·비용 기록 호환용 기존 시나리오 4개 |
 | `run_eval.py` | 질문 상태별 응답, 종료 이유, 사용량, 해시·이벤트 기록 |
@@ -36,7 +36,7 @@ CLI는 Windows에서는 Job Object, POSIX에서는 별도 프로세스 그룹으
 
 ## 시나리오와 checkpoint
 
-공통 키는 `id`, `skill`(design|redesign), `request`, `mode`(core|full), `max_turns`, `expected`다. 새 시나리오는 `answers` 대신 아래 `dialogue`를 둔다. 기존 `answers` 키는 호환을 위해 읽되 승인으로 변환하지 않는다.
+공통 키는 `id`, `skill`(design. 이전 이름 redesign은 별칭으로만 허용), `request`, `mode`(core|full), `max_turns`, `expected`다. 새 시나리오는 `answers` 대신 아래 `dialogue`를 둔다. 기존 `answers` 키는 호환을 위해 읽되 승인으로 변환하지 않는다.
 
 `id`는 문자·숫자·`_`·`-`로 시작하고 이후 문자·숫자·`_`·`-`·`.`만 포함하는 파일명 한 요소다. 마지막 점과 Windows 예약 이름(`CON`, `NUL` 등)은 허용하지 않는다. 경로 구분자나 상위 경로를 id로 사용할 수 없다.
 
@@ -72,12 +72,12 @@ checkpoint는 순서대로 소비하되 현재 pending의 `id/type/scope_version
 
 ## 평가 전용 상태 신호
 
-러너는 각 턴 프롬프트에 새 `ZHUZH_EVAL_NONCE`와 계측 지시를 붙인다. 어시스턴트/도구 어댑터는 종료 전에 작업 폴더의 `.zhuzh-eval-state.json`을 기록한다. 이 신호는 제품 사용자의 질문·납품물에 추가하는 요소가 아니다. 임의 자연어에서 질문이나 승인을 추측하지 않는다.
+러너는 각 턴 프롬프트에 새 `DADEUM_EVAL_NONCE`와 계측 지시를 붙인다. 어시스턴트/도구 어댑터는 종료 전에 작업 폴더의 `.dadeum-eval-state.json`을 기록한다. 이 신호는 제품 사용자의 질문·납품물에 추가하는 요소가 아니다. 임의 자연어에서 질문이나 승인을 추측하지 않는다.
 
 ```json
 {
-  "protocol": "zhuzh-eval-dialogue/v1",
-  "nonce": "현재 턴의 ZHUZH_EVAL_NONCE 값",
+  "protocol": "dadeum-eval-dialogue/v1",
+  "nonce": "현재 턴의 DADEUM_EVAL_NONCE 값",
   "state": "waiting",
   "pending": [
     {"id": "direction", "type": "selection", "scope_version": "v1", "required": true, "status": "unresolved"}
@@ -116,7 +116,7 @@ state는 `waiting/completed/stopped/unverified`, pending status는 `unresolved/p
 
 `python evals/score.py evals/results/<timestamp>`는 **completed 실행만** 성공 비용 평균에 넣고 나머지는 이유와 함께 별도 표시한다. 비용 평균 자격과 채점 여부는 별개다. `waiting`·`stopped`·실패 실행의 절차·대화·실물 점수도 차원별 표본 수로 집계하며, 제외 행에도 저장된 점수를 표시한다. 대기 동작이 정답인 T03 같은 사례는 완료 과업의 성공 비용 평균에 섞지 않으면서 준수 점수를 남길 수 있다. 성공 비용 표본 중 사용량이 불완전한 수는 표에 별도 표시한다. 절차 6개 점수와 대화·실물 점수는 [rubric.md](rubric.md)에 따라 분리한다. 과업 실패나 조기 실행 위반을 미감 평균으로 덮지 않는다.
 
-2026-10-15의 legacy 시범 기록은 03/core 3턴, 도구 19회, 입력 1,159,958(캐시 1,076,608), 출력 7,718 tokens였다. 고정 답변 주입이 있는 과거 실행이므로 현재 계약의 성공 근거로 사용하지 않는다. 이 러너의 자동 회귀 검사와 23개 fixture 등록은 실제 모델 개선·비전문 사용자 질문 이해도·두 호스트 동작의 검증을 대신하지 않는다.
+2026-10-15의 legacy 시범 기록은 03/core 3턴, 도구 19회, 입력 1,159,958(캐시 1,076,608), 출력 7,718 tokens였다. 고정 답변 주입이 있는 과거 실행이므로 현재 계약의 성공 근거로 사용하지 않는다. 이 러너의 자동 회귀 검사와 30개 fixture 등록은 실제 모델 개선·비전문 사용자 질문 이해도·두 호스트 동작의 검증을 대신하지 않는다.
 
 ## AI 티 점검·수정 비교
 

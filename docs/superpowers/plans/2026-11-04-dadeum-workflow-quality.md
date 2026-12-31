@@ -1,4 +1,4 @@
-# Zhuzh Workflow Quality Implementation Plan
+# Dadeum Workflow Quality Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans. Track the steps below and preserve each task's file ownership.
 
@@ -8,12 +8,12 @@
 
 **Tech Stack:** Markdown agent skills, Python standard-library evaluation/tests, dependency-free browser observation JavaScript, local HTML fixtures.
 
-**Spec:** [approved final proposal](../../research/2026-11-04-zhuzh-workflow-final-improvement-proposal.md), including the Swarm Rebuild assessment linked there.
+**Spec:** [approved final proposal](../../research/2026-11-04-dadeum-workflow-final-improvement-proposal.md), including the Swarm Rebuild assessment linked there.
 
 ## Global Constraints
 
 - User authorized implementation through PR in this chat; preserve this approval and do not reopen settled choices.
-- Keep zhuzh:design/zhuzh:redesign entrypoints, BX/graphics/UI/video/Gemini/.pen/document paths, A/B/C review responsibilities, D/G/S/J/CH IDs and existing stack/brand priority.
+- Keep dadeum:design/dadeum:redesign entrypoints, BX/graphics/UI/video/Gemini/.pen/document paths, A/B/C review responsibilities, D/G/S/J/CH IDs and existing stack/brand priority.
 - No third-party skill/code vendoring, hooks, mandatory React kit or new package dependency. Swarm Rebuild code has no confirmed reuse license.
 - Questions have no arbitrary total cap; required unresolved intent blocks dependent work, optional preference does not become implied approval.
 - Report missing evidence as unverified; tests of instructions or simulated runs are not real-model success measurements.
@@ -30,7 +30,7 @@
 ## Task 1 — Interaction and routing contracts
 
 **Owner:** interaction worker.
-**Files:** HOST-COMPAT, BRIEF-INTERVIEW, DESIGN-TONE-ANCHOR, DESIGN-IT-TWICE, zhuzh:design SKILL, zhuzh:redesign SKILL/REDESIGN-INTERVIEW; tests/test_core_mode_interview.py and new tests/test_dialogue_contract.py only.
+**Files:** HOST-COMPAT, BRIEF-INTERVIEW, DESIGN-TONE-ANCHOR, DESIGN-IT-TWICE, dadeum:design SKILL, dadeum:redesign SKILL/REDESIGN-INTERVIEW; tests/test_core_mode_interview.py and new tests/test_dialogue_contract.py only.
 **Interface:** host decision record = id/value/status/source/scope-version/dependencies. Link quality/budget documents instead of copying their rules. Root owns README/site/version changes.
 
 - [x] Add focused contract regression checks for resolved intent, scope reuse, waiting and contradictory old clauses; observe expected failures.
@@ -78,7 +78,7 @@
 
 - [x] Review worker changes against the approved proposal, then request a fresh whole-branch review.
 - [x] Fix actionable review findings, rerun affected checks, and record honest validation limits in docs/research/2026-11-04-workflow-implementation-validation.md.
-- [x] Inspect the final diff, commit Korean feature messages, push codex/zhuzh-workflow-quality and open a PR against main.
+- [x] Inspect the final diff, commit Korean feature messages, push codex/dadeum-workflow-quality and open a PR against main.
 - [x] Return the verified PR URL and concise implementation/testing summary. Do not merge or deploy.
 
 ## Additional approved steering — elapsed time / entry weight

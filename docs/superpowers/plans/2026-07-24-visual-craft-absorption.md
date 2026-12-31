@@ -23,7 +23,7 @@
 
 ## Task 3: creative-production/SKILL.md
 
-제작 원칙에 "zhuzh:design의 VISUAL-CRAFT 규격 준수(UI·그래픽 산출물은 3 다이얼 기록·일관성 잠금)" 추가.
+제작 원칙에 "dadeum:design의 VISUAL-CRAFT 규격 준수(UI·그래픽 산출물은 3 다이얼 기록·일관성 잠금)" 추가.
 
 ## Task 4: creative-review/SKILL.md
 

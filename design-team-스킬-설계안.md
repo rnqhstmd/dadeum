@@ -1,6 +1,6 @@
 # design-team 스킬 설계안 — 조사 결과 종합
 
-> 초기 설계 이력입니다. 당시 단일 `design-team` 스킬의 설계 배경을 보존합니다. 현재 플러그인의 설치와 사용법은 [zhuzh README](README.md#설치)을 참고하세요.
+> 초기 설계 이력입니다. 당시 단일 `design-team` 스킬의 설계 배경을 보존합니다. 현재 플러그인의 설치와 사용법은 [dadeum README](README.md#설치)를 참고하세요.
 
 > **작성일**: 2026-07-23
 > **목표**: BX·그래픽·UX/UI·영상 디자인 멀티에이전트 팀을 구동하는 **단일 오케스트레이터 스킬** `design-team` 설계.
@@ -224,7 +224,7 @@ UI 프로토타입이 필요하면 frontend-design 스킬을, .pen 시안이 필
 |---|---|---|
 | 1 | 팀원 형태 | **A. 에이전트 파일 3개 + 오케스트레이터 스킬** |
 | 2 | 인터뷰 방식 | **라운드 배치(frontier 전체)** — 상한 숫자 없이 그 라운드에 물을 수 있는 질문 전부(AskUserQuestion 상한에 맞춰 4문항씩 분할 연속 호출). 최초 "최대 5문항" 결정을 2026-07-23 사용자 재결정으로 frontier 전체로 변경 |
-| 3 | 설치 범위 | **처음부터 플러그인 구조** — 플러그인명 `zhuzh`, 저장소 루트에 .claude-plugin/ + skills/ + agents/ 구성 |
+| 3 | 설치 범위 | **처음부터 플러그인 구조** — 플러그인명 `dadeum`, 저장소 루트에 .claude-plugin/ + skills/ + agents/ 구성 |
 
 ---
 
@@ -239,17 +239,17 @@ UI 프로토타입이 필요하면 frontend-design 스킬을, .pen 시안이 필
 
 ---
 
-## 5. v0.2 확장 — 커맨드 개편 + zhuzh:redesign (2026-07-23)
+## 5. v0.2 확장 — 커맨드 개편 + dadeum:redesign (2026-07-23)
 
-- **커맨드 체계**: design-team → `zhuzh:design`(신규 제작, 5단계), 신설 `zhuzh:redesign`(기존 개선, 진단 선행 6단계: 자산 인벤토리+개선 브리프 → 진단 Audit → 갭 리서치(조건부) → 개선 강도 전략 3안(최소 개입/리프레시/리뉴얼) → before/after 제작 → 3축 검수). 방법론 스킬 4종은 다른 플러그인의 리서치 스킬과의 이름 충돌을 피해 이름 유지.
-- **zhuzh:redesign TDD**: RED(스킬 없음)에서 4개 실패 관찰 — 진단 부재, 상류 질문 누락("요즘 느낌"→레퍼런스 취향 직행), 게이트 없음, before/after 부재 → GREEN(스킬 로드)에서 4개 전부 해소 확인 — 자산 인벤토리 표 + before 기준선 태깅, "요즘 느낌" 상류 분해(계기/성공 기준/범위/낡음의 정체), 라운드 구조 예고, 승인 전 제안 금지 선언.
+- **커맨드 체계**: design-team → `dadeum:design`(신규 제작, 5단계), 신설 `dadeum:redesign`(기존 개선, 진단 선행 6단계: 자산 인벤토리+개선 브리프 → 진단 Audit → 갭 리서치(조건부) → 개선 강도 전략 3안(최소 개입/리프레시/리뉴얼) → before/after 제작 → 3축 검수). 방법론 스킬 4종은 다른 플러그인의 리서치 스킬과의 이름 충돌을 피해 이름 유지.
+- **dadeum:redesign TDD**: RED(스킬 없음)에서 4개 실패 관찰 — 진단 부재, 상류 질문 누락("요즘 느낌"→레퍼런스 취향 직행), 게이트 없음, before/after 부재 → GREEN(스킬 로드)에서 4개 전부 해소 확인 — 자산 인벤토리 표 + before 기준선 태깅, "요즘 느낌" 상류 분해(계기/성공 기준/범위/낡음의 정체), 라운드 구조 예고, 승인 전 제안 금지 선언.
 - **자산 파악 보강(v0.2.1)**: 자산 유형별 파악 방법(문서 Read / .pen pencil / 코드 실행 / 이미지 시각 분석 / 배포 화면 브라우저 캡처) 명시 + 자산 부재 시 첫 라운드에서 자료 요청(스크린샷/URL/파일 경로/Figma 링크) 규칙 추가.
-- **배포**: GitHub github.com/rnqhstmd/zhuzh (main). 원격 설치: `/plugin marketplace add rnqhstmd/zhuzh` → `/plugin install zhuzh@zhuzh`.
+- **배포**: GitHub github.com/rnqhstmd/dadeum (main). 원격 설치: `/plugin marketplace add rnqhstmd/dadeum` → `/plugin install dadeum@dadeum`.
 
 ## 6. v0.3 확장 — 실물 제작 게이트 (2026-07-23)
 
 - **배경**: 첫 실전 실행(플러그인 소개 10초 Reels)에서 파이프라인이 md 명세로 끝나자 사용자가 "영상이 아니라 md를 만들어준 것이냐"고 지적 → Remotion으로 실제 MP4를 제작해 해소. 이 경험을 파이프라인에 제도화.
-- **신설**: `skills/design/PRODUCTION-HANDOFF.md` — 검수 통과 보고 직후 실물 제작 여부·방식을 AskUserQuestion(multiSelect)으로 묻는 게이트. zhuzh:design 단계 5 / zhuzh:redesign 단계 6으로 편입(참조 공유).
+- **신설**: `skills/design/PRODUCTION-HANDOFF.md` — 검수 통과 보고 직후 실물 제작 여부·방식을 AskUserQuestion(multiSelect)으로 묻는 게이트. dadeum:design 단계 5 / dadeum:redesign 단계 6으로 편입(참조 공유).
 - **경로 4종**: A 코드 렌더링(Remotion·FFmpeg·HTML→MP4/PNG, 스틸 선검증, [가정] 표기) / B Gemini 프롬프트 패키지 / C 편집 도구 핸드오프(브리프의 도구 기준) / D 문서로 종료. 결과물이 문서 자체면 게이트 생략+보고.
 - **Gemini 필수 정책**: 주 사용자층(개발자·기획자)이 생성 도구로 Gemini를 주로 쓰므로 **영상·이미지 유형의 선택지에 Gemini 옵션을 반드시 포함**. 패키지 구조(사용법/공통 스타일 블록/클립별 PROMPT+한국어 해설/합본 가이드/검수 체크리스트)와 원칙(온스크린 텍스트는 후편집으로 분리 — 생성 모델의 한글 렌더링 불안정, 클립당 ~8초 분할, 모델 버전 비의존 서술형, 영어 본문 기본) 명시.
 - **추천 배치 기준**: UI·터미널·타이포·도형 중심 → 코드 렌더링 추천(텍스트 정확도 100%) / 실사·인물·일러스트 중심 → Gemini 추천(코드 재현 불가).

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="130" viewBox="0 0 20 13" shape-rendering="crispEdges" role="img" aria-label="베레모를 쓴 도트 캐릭터 zhuzh">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="130" viewBox="0 0 20 13" shape-rendering="crispEdges" role="img" aria-label="베레모를 쓴 도트 캐릭터 다듬">
   <style>
     .open { animation: open 5s step-end infinite }
     .shut { opacity: 0; animation: shut 5s step-end infinite }

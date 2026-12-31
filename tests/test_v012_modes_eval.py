@@ -16,8 +16,8 @@ def load_module(name: str, path: Path):
     return module
 
 
-run_eval = load_module("zhuzh_eval_run_eval", EVALS / "run_eval.py")
-score = load_module("zhuzh_eval_score", EVALS / "score.py")
+run_eval = load_module("dadeum_eval_run_eval", EVALS / "run_eval.py")
+score = load_module("dadeum_eval_score", EVALS / "score.py")
 
 
 def read_doc(relative_path: str) -> str:
@@ -34,11 +34,12 @@ ANCHORS = {
     "skills/design/RUN-BUDGET.md": ("## 단계별 승격", "## 비용 기록", "실행량", "화면당 40줄", "외부 출처"),
     "skills/design/DESIGN-IT-TWICE.md": ("스케치", "확장"),
     "skills/design/REVIEW-AXES.md": ("동일 맥락 검수", "축 B"),
-    "skills/design/SKILL.md": ("RUN-BUDGET.md", "스케치"),
-    "skills/redesign/SKILL.md": ("RUN-BUDGET.md", "스케치"),
+    "skills/design/SKILL.md": ("RUN-BUDGET.md", "경로 판정"),
+    "skills/design/FLOW-NEW.md": ("RUN-BUDGET.md", "스케치"),
+    "skills/design/FLOW-REDESIGN.md": ("RUN-BUDGET.md", "스케치"),
     "skills/design/UI-QUALITY.md": ("IA·과업 흐름", "상태 ID", "휴리스틱 추정", "접근성 트리", "LCP"),
     "skills/design/VISUAL-QUALITY.md": ("320px", "경로 ID"),
-    "skills/redesign/REDESIGN-INTERVIEW.md": ("기준선", "기준 ID"),
+    "skills/design/REDESIGN-INTERVIEW.md": ("기준선", "기준 ID"),
     "skills/creative-review/SKILL.md": ("재측정",),
 }
 for _path in READ_MAP_DOCS:
@@ -220,7 +221,7 @@ class ScenarioLoaderTests(unittest.TestCase):
         self.assertEqual(resume[:3], ["codex", "exec", "resume"])
         self.assertEqual(resume[-2:], ["sid-1", "-"])
         prompt = run_eval.build_initial_prompt(run_eval.validate_scenario(valid_scenario()), "core")
-        self.assertTrue(prompt.startswith("$zhuzh:design "))
+        self.assertTrue(prompt.startswith("$dadeum:design "))
         self.assertIn("핵심 모드", prompt)
 
 
@@ -234,7 +235,7 @@ class RepositoryScenarioTests(unittest.TestCase):
         scenarios = run_eval.load_scenarios(EVALS / "scenarios")
         self.assertEqual(len(scenarios), 4)
         self.assertEqual(len({s["id"] for s in scenarios}), 4)
-        self.assertEqual({s["skill"] for s in scenarios}, {"design", "redesign"})
+        self.assertEqual({s["skill"] for s in scenarios}, {"design"})
 
     def test_audit_scenario_copies_site_fixture(self) -> None:
         scenario = run_eval.load_scenario(EVALS / "scenarios/03-site-motion-audit.json")
@@ -339,7 +340,7 @@ class V012AnchorTests(unittest.TestCase):
                         self.assertTrue(term in text, f"{relative_path} must contain {term!r}")
 
     def test_new_decision_anchors(self) -> None:
-        redesign = read_doc("skills/redesign/SKILL.md")
+        redesign = read_doc("skills/design/FLOW-AUDIT.md") + read_doc("skills/design/FLOW-REDESIGN.md")
         review = read_doc("skills/design/REVIEW-AXES.md")
         budget = read_doc("skills/design/RUN-BUDGET.md")
         motion = read_doc("skills/design/MOTION.md")

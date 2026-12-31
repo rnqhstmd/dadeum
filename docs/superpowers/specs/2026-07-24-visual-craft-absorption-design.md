@@ -1,7 +1,7 @@
 # 시각 크래프트 규칙 흡수(Visual Craft Absorption) 설계
 
 - **일자**: 2026-07-24
-- **대상**: zhuzh 제작·검수·시각 품질 레이어
+- **대상**: dadeum 제작·검수·시각 품질 레이어
 - **상태**: 승인됨(B안 채택) — 브랜치 `feat/visual-craft`
 - **버전 영향**: 0.5.0 → 0.6.0 (사용자향 품질 능력 추가 = minor)
 
@@ -26,7 +26,7 @@ frontend-design(공식)·taste-skill·animate(커뮤니티) 스킬의 **구체 �
 **신규 `skills/design/VISUAL-CRAFT.md`** 하나에 흡수 규칙을 모으고(§1 안티-슬롭 / §2 톤 다이얼 / §3 일관성 잠금 / §4 모션 / §5 시그니처·절제 / §6 카피), 나머지는 참조한다.
 
 - `VISUAL-QUALITY.md`(같은 디렉터리): `VISUAL-CRAFT.md` 링크 참조를 비평 렌즈로 추가.
-- `creative-production`·`creative-review`(별도 스킬 디렉터리): 기존 관례대로 "zhuzh:design 스킬의 VISUAL-CRAFT 규격"으로 **이름 참조**(PROMPT-PLAYBOOK를 이름 참조하는 것과 동일).
+- `creative-production`·`creative-review`(별도 스킬 디렉터리): 기존 관례대로 "dadeum:design 스킬의 VISUAL-CRAFT 규격"으로 **이름 참조**(PROMPT-PLAYBOOK를 이름 참조하는 것과 동일).
 - `agents/creative-producer.md`: VISUAL-CRAFT 준수 1줄 추가.
 
 ## Playwright 루프 승격 (이미 있는 MCP 활용 심화)

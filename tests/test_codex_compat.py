@@ -11,8 +11,8 @@ SKILL_NAMES = {
     "design", "redesign", "design-research",
     "design-strategy", "creative-production", "creative-review",
 }
-CLAUDE_COMMANDS = "/plugin marketplace add rnqhstmd/zhuzh\n/plugin install zhuzh@zhuzh"
-CODEX_COMMANDS = "codex plugin marketplace add rnqhstmd/zhuzh\ncodex plugin add zhuzh@zhuzh"
+CLAUDE_COMMANDS = "/plugin marketplace add rnqhstmd/dadeum\n/plugin install dadeum@dadeum"
+CODEX_COMMANDS = "codex plugin marketplace add rnqhstmd/dadeum\ncodex plugin add dadeum@dadeum"
 NAMED_CLAUDE_AGENTS = ("design-researcher", "design-strategist", "creative-producer")
 
 
@@ -247,9 +247,13 @@ class CodexCompatibilityTests(unittest.TestCase):
             self.assertIn(section, host)
 
     def test_orchestrators_link_host_contract_and_specialist_skills(self):
-        for name in ("design", "redesign"):
+        routes = {
+            "new": ("SKILL.md", "FLOW-NEW.md"),
+            "existing": ("SKILL.md", "FLOW-AUDIT.md", "FLOW-REDESIGN.md"),
+        }
+        for name, files in routes.items():
             with self.subTest(name=name):
-                text = (ROOT / f"skills/{name}/SKILL.md").read_text(encoding="utf-8")
+                text = "\n".join((ROOT / "skills/design" / f).read_text(encoding="utf-8") for f in files)
                 self.assertIn("HOST-COMPAT.md", text)
                 for specialist in ("design-research", "design-strategy", "creative-production"):
                     self.assertIn(specialist, text)
@@ -266,7 +270,7 @@ class CodexCompatibilityTests(unittest.TestCase):
 
     def test_review_axes_and_redesign_support_sequential_fallback(self):
         review = (ROOT / "skills/design/REVIEW-AXES.md").read_text(encoding="utf-8")
-        redesign = (ROOT / "skills/redesign/SKILL.md").read_text(encoding="utf-8")
+        redesign = (ROOT / "skills/design/FLOW-REDESIGN.md").read_text(encoding="utf-8")
         self.assertIn("위임할 수 없으면", review)
         self.assertRegex(review, r"축 A와 축 B를 순서대로(?: 각각)? 기록")
         self.assertIn("축 C", redesign)
@@ -295,8 +299,8 @@ class CodexCompatibilityTests(unittest.TestCase):
         host = (ROOT / "skills/design/HOST-COMPAT.md").read_text(encoding="utf-8")
         self.assertIn("구조", host)
         self.assertIn("도구", host)
-        for relative_path in ("skills/design/SKILL.md", "skills/redesign/SKILL.md"):
-            text = (ROOT / relative_path).read_text(encoding="utf-8")
+        for name in ("SKILL.md", "FLOW-NEW.md", "FLOW-AUDIT.md", "FLOW-REDESIGN.md"):
+            text = (ROOT / "skills/design" / name).read_text(encoding="utf-8")
             self.assertIn("HOST-COMPAT.md", text)
             self.assertNotIn("첫 라운드의 첫 문항으로 모드를 묻는다", text)
 
@@ -320,6 +324,45 @@ class CodexCompatibilityTests(unittest.TestCase):
         self.assertIn("PROMPT-PLAYBOOK.md", text)
         self.assertEqual(runtime_dependency_violations(text), [])
         self.assertIn("outputs/final/YYYY-MM-DD_<project>_gemini-prompts.md", text)
+
+
+class PluginNameTests(unittest.TestCase):
+    """The plugin was renamed from zhuzh to dadeum in 1.0.0."""
+
+    def load(self, relative):
+        return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+    def test_every_manifest_uses_the_same_name(self):
+        market = self.load(".claude-plugin/marketplace.json")
+        names = {market["name"], *(plugin["name"] for plugin in market["plugins"]),
+                 self.load(".claude-plugin/plugin.json")["name"], self.load(".codex-plugin/plugin.json")["name"]}
+        self.assertEqual(names, {"dadeum"})
+
+    def test_addresses_and_install_commands_use_the_current_name(self):
+        for relative in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            manifest = self.load(relative)
+            with self.subTest(path=relative):
+                self.assertEqual(manifest["repository"], "https://github.com/rnqhstmd/dadeum")
+                self.assertEqual(manifest["homepage"], "https://rnqhstmd.github.io/dadeum/")
+        for relative in ("README.md", "docs/guide.md", "site/index.html"):
+            text = (ROOT / relative).read_text(encoding="utf-8")
+            with self.subTest(path=relative):
+                self.assertEqual(set(re.findall(r"marketplace add ([\w.-]+/[\w.-]+)", text)), {"rnqhstmd/dadeum"})
+                self.assertEqual(set(re.findall(r"plugin (?:install|add) ([\w.-]+@[\w.-]+)", text)), {"dadeum@dadeum"})
+
+    def test_installs_under_the_old_name_move_to_the_new_one(self):
+        self.assertEqual(self.load(".claude-plugin/marketplace.json")["renames"], {"zhuzh": "dadeum"})
+
+    def test_old_name_is_only_mentioned_where_the_move_is_explained(self):
+        allowed = {".claude-plugin/marketplace.json", "README.md", "docs/guide.md", "tests/test_codex_compat.py"}
+        found = set()
+        for path in ROOT.rglob("*"):
+            relative = path.relative_to(ROOT)
+            if not path.is_file() or relative.parts[0] in {".git", ".omc", ".worktrees", "outputs"} or "__pycache__" in relative.parts:
+                continue
+            if b"zhuzh" in path.read_bytes().lower() or "zhuzh" in relative.as_posix().lower():
+                found.add(relative.as_posix())
+        self.assertLessEqual(found, allowed)
 
 
 if __name__ == "__main__":

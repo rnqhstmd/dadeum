@@ -13,6 +13,6 @@
 - [Stageshow](https://github.com/benjitaylor/skills/tree/802057409787133703c56001080169e347305572/stageshow): 설치·권한이 제공된 경우 좋은 예제·React kit·촬영 도구를 선택 활용한다. 없으면 기존 스택과 브라우저·렌더 수단을 사용한다. 서드파티 앱 아이콘·상표는 소스의 MIT와 별도 조건임을 확인한다.
 - [Agentation](https://www.agentation.com/): 기존 설치가 있으면 피드백 위치를 D/CH ID에 연결한다. 사용자가 지목한 범위를 넘겨 수정하지 않는다. 자동 설치·전역 훅은 하지 않는다.
 - [DialKit](https://github.com/joshpuckett/dialkit): 개발 중 값·모션 비교에 활용할 수 있다. 선택된 값은 기존 토큰·소스로 반영하고 개발 패널은 최종 결과물 계약에 따라 제거한다.
-- [Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors): 기존 페이지가 재구성되는 소개 연출의 후보다. 코드 재사용 조건이 확인되지 않아 Zhuzh에 번들하지 않는다. 화면 속 커서 수·진행률을 실제 AI 작업자·작업 로그로 설명하지 않는다.
+- [Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors): 기존 페이지가 재구성되는 소개 연출의 후보다. 코드 재사용 조건이 확인되지 않아 Dadeum에 번들하지 않는다. 화면 속 커서 수·진행률을 실제 AI 작업자·작업 로그로 설명하지 않는다.
 
 화면 구조 요약이 필요하면 [references/OBSERVATION.md](references/OBSERVATION.md)의 자체 관측 도구를 사용할 수 있다. 소개 장면 생성만으로 UX 개선·접근성·기능 통과를 주장하지 않는다.

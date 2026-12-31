@@ -34,12 +34,12 @@ def stop_owned_process_tree(pid):
 
 def cleanup_browser_profiles(profile_parent):
     parent = profile_parent.resolve(strict=True)
-    for profile in parent.glob("zhuzh-browser-test-*"):
+    for profile in parent.glob("dadeum-browser-test-*"):
         target = profile.resolve()
         if target.parent != parent or not target.is_dir():
             raise RuntimeError("Browser profile escaped its owned parent directory")
         try:
-            pid = int((target / "zhuzh-browser-pid").read_text())
+            pid = int((target / "dadeum-browser-pid").read_text())
         except FileNotFoundError:
             pid = None
         if pid is not None:
@@ -59,7 +59,7 @@ def cleanup_browser_profiles(profile_parent):
 
 
 def run_browser_probe(node, browser, fixture, profile_parent, timeout=55):
-    env = dict(os.environ, ZHUZH_BROWSER_PROFILE_PARENT=str(profile_parent.resolve()))
+    env = dict(os.environ, DADEUM_BROWSER_PROFILE_PARENT=str(profile_parent.resolve()))
     command = [node, str(ROOT / "tests/browser_probe.cjs"), browser, str(fixture)]
     if os.name == "nt":
         # Keep Node and every Chrome descendant in one Job Object. Unlike
@@ -92,9 +92,9 @@ def run_browser_probe(node, browser, fixture, profile_parent, timeout=55):
 class BrowserObservationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if os.environ.get("ZHUZH_BROWSER_TESTS") != "1" and not os.environ.get("ZHUZH_BROWSER_BIN"):
-            raise unittest.SkipTest("Opt-in browser integration: set ZHUZH_BROWSER_TESTS=1")
-        candidates = [os.environ.get("ZHUZH_BROWSER_BIN"), shutil.which("chromium"),
+        if os.environ.get("DADEUM_BROWSER_TESTS") != "1" and not os.environ.get("DADEUM_BROWSER_BIN"):
+            raise unittest.SkipTest("Opt-in browser integration: set DADEUM_BROWSER_TESTS=1")
+        candidates = [os.environ.get("DADEUM_BROWSER_BIN"), shutil.which("chromium"),
                       shutil.which("google-chrome"), shutil.which("chromium-browser"),
                       "C:/Program Files/Google/Chrome/Application/chrome.exe",
                       "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
@@ -107,7 +107,7 @@ class BrowserObservationTests(unittest.TestCase):
         examples = {name: (ROOT / "skills/design/examples" / (name + ".html")).read_text(encoding="utf-8")
                     for name in ("list-filter", "form-errors")}
         examples_json = json.dumps(examples).replace("<", "\\u003c")
-        with tempfile.TemporaryDirectory(prefix="zhuzh-observation-") as task_tmp:
+        with tempfile.TemporaryDirectory(prefix="dadeum-observation-") as task_tmp:
             folder = Path(task_tmp)
             fixture = folder / "fixture.html"
             fixture.write_text('''<!doctype html><meta charset="utf-8">
@@ -119,19 +119,19 @@ class BrowserObservationTests(unittest.TestCase):
 <div class="overflow">wide</div></main><aside id="outside"><div class="target"><span>OTHER</span></div></aside>
 <script src="''' + SCRIPT.as_uri() + '''"></script><script>
 const before=document.documentElement.outerHTML;
-const normal=zhuzhObserveUI({root:'#subject'});
+const normal=dadeumObserveUI({root:'#subject'});
 const unchanged=before===document.documentElement.outerHTML;
-const bounded=zhuzhObserveUI({root:'#subject',maxElements:2,maxScan:3});
-let invalid=false;try{zhuzhObserveUI({root:'#missing'})}catch(e){invalid=true}
-const anonymous=zhuzhObserveUI({root:'.target'});
+const bounded=dadeumObserveUI({root:'#subject',maxElements:2,maxScan:3});
+let invalid=false;try{dadeumObserveUI({root:'#missing'})}catch(e){invalid=true}
+const anonymous=dadeumObserveUI({root:'.target'});
 const anonymousRoundTrip=anonymous.elements.every(item=>document.querySelectorAll(item.selector).length===1&&document.querySelector('.target').contains(document.querySelector(item.selector)));
 const duplicateIdRoundTrip=normal.elements.every(item=>document.querySelectorAll(item.selector).length===1&&document.querySelector('#subject').contains(document.querySelector(item.selector)));
 const payload={normal,unchanged,bounded,invalid,anonymousRoundTrip,duplicateIdRoundTrip};
 const transparentFixture=document.createElement('section');transparentFixture.id='transparency';
 transparentFixture.innerHTML='<div id="ghost" style="opacity:0">'+'<button>Hidden</button>'.repeat(300)+'</div><button id="visible-task">Visible task</button><div style="opacity:.5"><button id="half-child" style="opacity:.5">Partial</button></div>';
 document.body.append(transparentFixture);
-const opaque=zhuzhObserveUI({root:'#transparency'});
-const transparent=zhuzhObserveUI({root:'#ghost',includeTransparent:true,maxElements:2});
+const opaque=dadeumObserveUI({root:'#transparency'});
+const transparent=dadeumObserveUI({root:'#ghost',includeTransparent:true,maxElements:2});
 payload.opacity={visibleCaptured:opaque.elements.some(item=>item.selector==='#visible-task'),
  transparentCaptured:opaque.elements.some(item=>item.selector==='#ghost'),coverage:opaque.coverage,
  partial:opaque.elements.find(item=>item.selector==='#half-child'),included:transparent.elements};
@@ -240,8 +240,8 @@ Promise.all(Object.entries(examples).map(([name,markup])=>new Promise(resolve=>{
 class BrowserProbeTransportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if os.environ.get("ZHUZH_BROWSER_TESTS") != "1" and not os.environ.get("ZHUZH_BROWSER_BIN"):
-            raise unittest.SkipTest("Opt-in browser transport checks: set ZHUZH_BROWSER_TESTS=1")
+        if os.environ.get("DADEUM_BROWSER_TESTS") != "1" and not os.environ.get("DADEUM_BROWSER_BIN"):
+            raise unittest.SkipTest("Opt-in browser transport checks: set DADEUM_BROWSER_TESTS=1")
         cls.node = shutil.which("node")
         if not cls.node:
             raise unittest.SkipTest("Node.js 22+ is unavailable")
@@ -286,7 +286,7 @@ const {connectDevTools}=require('./tests/browser_probe.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {runProbe}=require('./tests/browser_probe.cjs');
 (async()=>{
- const parent=await fs.mkdtemp(path.join(os.tmpdir(),'zhuzh-probe-failure-'));
+ const parent=await fs.mkdtemp(path.join(os.tmpdir(),'dadeum-probe-failure-'));
  try{
   await assert.rejects(runProbe({browser:path.join(parent,'missing-browser'),fixture:__filename,profileParent:parent}),/Browser launch failed/);
   assert.deepEqual(await fs.readdir(parent),[]);
@@ -295,12 +295,12 @@ const {runProbe}=require('./tests/browser_probe.cjs');
 ''')
 
     def test_outer_timeout_cleans_browser_after_forced_node_exit(self):
-        browser = os.environ.get("ZHUZH_BROWSER_BIN") or shutil.which("chromium") or shutil.which("google-chrome")
+        browser = os.environ.get("DADEUM_BROWSER_BIN") or shutil.which("chromium") or shutil.which("google-chrome")
         if not browser and Path("C:/Program Files/Google/Chrome/Application/chrome.exe").is_file():
             browser = "C:/Program Files/Google/Chrome/Application/chrome.exe"
         if not browser:
             self.skipTest("Local Chrome/Chromium is unavailable")
-        with tempfile.TemporaryDirectory(prefix="zhuzh-forced-probe-") as task_tmp:
+        with tempfile.TemporaryDirectory(prefix="dadeum-forced-probe-") as task_tmp:
             folder = Path(task_tmp)
             fixture = folder / "waiting.html"
             fixture.write_text("<!doctype html><p>Wait without a result</p>", encoding="utf-8")
@@ -310,9 +310,9 @@ const {runProbe}=require('./tests/browser_probe.cjs');
             stop = threading.Event()
             def observe_start():
                 while not stop.wait(0.05):
-                    for profile in profiles.glob("zhuzh-browser-test-*"):
+                    for profile in profiles.glob("dadeum-browser-test-*"):
                         try:
-                            observed["pid"] = int((profile / "zhuzh-browser-pid").read_text())
+                            observed["pid"] = int((profile / "dadeum-browser-pid").read_text())
                             observed["port"] = int((profile / "DevToolsActivePort").read_text().splitlines()[0])
                             return
                         except (OSError, ValueError, IndexError):
