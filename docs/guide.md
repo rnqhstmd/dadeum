@@ -1,4 +1,4 @@
-# zhuzh 사용 안내
+# 다듬(dadeum) 사용 안내
 
 설치와 간단한 소개는 [README](../README.md)에 있습니다. 여기에는 요청하는 법, 결과물의 기준, 필요한 도구, 내부 구성과 출처를 적어 둡니다.
 
@@ -6,11 +6,13 @@
 
 개발자·기획자·디자이너가 새 디자인을 기획하거나 기존 결과물을 개선할 때 사용할 수 있습니다. 브랜드 경험(BX)·아이덴티티, 캠페인 그래픽, 웹·앱 화면, 영상·모션 그래픽을 다룹니다.
 
-| 요청 | 시작점 | 사용 예 |
+시작점은 `dadeum:design` 하나입니다. 요청 내용에 따라 아래 경로로 진행합니다.
+
+| 요청 | 진행 경로 | 사용 예 |
 |---|---|---|
-| 새 결과물 기획·제작 | `zhuzh:design` | 브랜드 아이덴티티, 랜딩 페이지, SNS 그래픽, 소개 영상 |
-| 기존 결과물 개선·리뉴얼 | `zhuzh:redesign` | 업무 화면 개편, 특정 컴포넌트 수정, 브랜드 적용 개선 |
-| 기존 결과물 점검·감사·테스트 | `zhuzh:redesign` | 모바일 여정, 접근성, 모션 점검. 점검 전용은 보고로 완료 |
+| 새 결과물 기획·제작 | 신규 | 브랜드 아이덴티티, 랜딩 페이지, SNS 그래픽, 소개 영상 |
+| 기존 결과물 개선·리뉴얼 | 리디자인·부분 다듬기 | 업무 화면 개편, 특정 컴포넌트 수정, 브랜드 적용 개선 |
+| 기존 결과물 점검·감사·테스트 | 점검 전용 | 모바일 여정, 접근성, 모션 점검. 점검 전용은 보고로 완료 |
 
 전체 프로젝트뿐 아니라 단일 화면이나 특정 문제도 요청할 수 있습니다. 필요한 단계는 요청 범위와 이미 확정한 기준에 맞춰 적용합니다.
 
@@ -47,19 +49,18 @@
 
 | 작업 | Claude Code | Codex |
 |---|---|---|
-| 신규 제작 | `/zhuzh:design` | `$zhuzh:design` |
-| 기존 개선·점검 | `/zhuzh:redesign` | `$zhuzh:redesign` |
+| 신규 제작·기존 개선·점검 | `/dadeum:design` | `$dadeum:design` |
 
 **신규 UX/UI — 랜딩 페이지**
 
 ```text
-/zhuzh:design 사내 협업툴 소개 랜딩 페이지. 도입을 검토하는 IT 팀장이 대상이고 목표는 도입 문의. 실제 제품 화면이 중심인 절제된 구성으로, 첨부한 DESIGN.md를 유지해줘. 데스크톱·모바일에서 실행 가능한 프로토타입이 필요해.
+/dadeum:design 사내 협업툴 소개 랜딩 페이지. 도입을 검토하는 IT 팀장이 대상이고 목표는 도입 문의. 실제 제품 화면이 중심인 절제된 구성으로, 첨부한 DESIGN.md를 유지해줘. 데스크톱·모바일에서 실행 가능한 프로토타입이 필요해.
 ```
 
 **부분 수정 — 지정한 화면 영역**
 
 ```text
-/zhuzh:redesign 대시보드의 상태 카드 간격과 제목 위계만 정리해줘. 기존 색상·폰트·데이터·기능은 유지하고, 다른 영역은 현재 구성대로 둬.
+/dadeum:design 대시보드의 상태 카드 간격과 제목 위계만 정리해줘. 기존 색상·폰트·데이터·기능은 유지하고, 다른 영역은 현재 구성대로 둬.
 ```
 
 기존 화면은 “대시보드 AI 티만 줄여줘”처럼 요청할 수 있습니다. [공통 화면 교정 절차](../skills/design/ANTI-TELL-CHECKLIST.md#5-화면-교정-절차)는 신규 제작에서 핵심 정보와 행동을 정하는 데 쓰고, 기존 개선에서 문제의 위치와 수정 전후를 확인하는 데 씁니다.
@@ -67,7 +68,7 @@
 **점검 전용 — 모바일 여정과 모션**
 
 ```text
-/zhuzh:redesign 점검만. 쇼핑몰 메인 → 상품 상세 → 장바구니 여정을 모바일(375×812)에서 확인해줘. 진행을 막는 문제와 어색한 모션을 위치·관찰 근거·수정 방향으로 정리하고, 원본은 수정하지 마. 대상 https://shop.example.com
+/dadeum:design 점검만. 쇼핑몰 메인 → 상품 상세 → 장바구니 여정을 모바일(375×812)에서 확인해줘. 진행을 막는 문제와 어색한 모션을 위치·관찰 근거·수정 방향으로 정리하고, 원본은 수정하지 마. 대상 https://shop.example.com
 ```
 
 실제 클릭·화면 관측은 브라우저 도구가 있을 때 수행합니다. 실행 수단이 없으면 확인하지 못한 범위를 미검증으로 표시합니다. 모션 점검 결과는 `요소·위치 | Before(전) | After(후) | Why(이유)` 표로 정리합니다.
@@ -75,13 +76,13 @@
 **브랜드 아이덴티티 — 가이드와 적용안**
 
 ```text
-/zhuzh:design 동네 베이커리 브랜드 BX. 출근길 30대 직장인 단골 확보가 목적이야. 따뜻하고 경쾌한 톤으로 브랜드 가이드와 로고·패키지·간판 적용안을 만들고 싶어. 기존 상호는 유지해줘.
+/dadeum:design 동네 베이커리 브랜드 BX. 출근길 30대 직장인 단골 확보가 목적이야. 따뜻하고 경쾌한 톤으로 브랜드 가이드와 로고·패키지·간판 적용안을 만들고 싶어. 기존 상호는 유지해줘.
 ```
 
 **영상 — 세로형 앱 소개**
 
 ```text
-/zhuzh:design 신규 앱 출시를 알리는 15초 Instagram Reels. 20대 대상이고 목표는 앱 설치. 손글씨 키네틱 타이포 중심으로, 세로 9:16·30fps의 MP4가 필요해.
+/dadeum:design 신규 앱 출시를 알리는 15초 Instagram Reels. 20대 대상이고 목표는 앱 설치. 손글씨 키네틱 타이포 중심으로, 세로 9:16·30fps의 MP4가 필요해.
 ```
 
 영상은 씬 길이, 텍스트 노출 시간, 전환, 플랫폼 안전영역을 기준으로 명세와 최종 파일을 확인합니다. UI 인터랙션과 영상에는 각각의 [모션 기준](../skills/design/MOTION.md)을 적용합니다.
@@ -103,7 +104,7 @@
 - **부분 수정 범위 유지:** 특정 영역이나 진단 ID만 요청하면 그 범위만 수정합니다. `D-02만 고쳐`를 다른 문제 전체의 수정으로 확대하지 않습니다.
 - **방향 선택 후 확장:** 후보 탐색을 요청하면 대표 후보를 만든 뒤 선택을 기다립니다. 선택 전에 통합하거나 전체 결과물로 확장하지 않습니다.
 
-- **전후를 보고 고르기:** 판단이 들어간 화면 변경이 여러 곳이면 변경마다 전후를 한 페이지에 나란히 놓습니다. 항목별로 안을 고르고 메모를 남기면 그대로 반영하고, 반영본을 확인한 뒤 최종 승인을 받습니다. 값까지 지정한 변경이나 비교 없이 진행하라는 요청에는 이 단계를 생략합니다.
+- **전후를 보고 고르기:** 판단이 들어간 화면 변경이 여러 곳이면 변경마다 전후를 한 페이지에 나란히 놓습니다. 항목별로 안을 고르고 메모를 남기면 그대로 반영하고, 반영본을 확인한 뒤 최종 승인을 받습니다. 세부 판단을 맡겼어도 여러 곳을 바꿨으면 이 페이지로 보여 드립니다. 값까지 지정한 변경이나 비교 없이 진행하라는 요청에는 이 단계를 생략하고, 생략한 사유를 결과 보고에 적습니다. 고르지 않고 전후만 보고 싶다고 하면 선택 단추가 없는 보기 전용 페이지로 드립니다. 페이지는 같은 컴퓨터면 브라우저에서 바로 여는 링크로, 원격이거나 링크로 받겠다고 하면 Claude 아티팩트로 드립니다. 외부 게시는 작업에서 처음 한 번만 여쭙습니다.
 
 ![전후 비교 선택 화면 — 변경마다 이전과 이후를 나란히 놓고 안을 고른 뒤 메모를 남기는 페이지](../site/assets/compare-pick.png)
 
@@ -163,18 +164,51 @@ claude mcp add playwright npx @playwright/mcp@latest
 
 같은 스킬 절차와 산출물 기준을 사용합니다. Claude Code의 이름 붙은 에이전트·모델·frontmatter 자동 로드는 Claude Code에만 적용됩니다. Codex는 현재 제공된 위임 도구와 프로젝트 지시에 따라 역할을 맡기며, 위임할 수 없으면 주 에이전트가 해당 절차를 수행합니다. 구조화 질문 도구가 없으면 일반 대화로 선택지를 제시하고 필요한 답변을 받습니다.
 
+## zhuzh에서 넘어올 때
+
+1.0.0에서 플러그인·마켓플레이스·저장소 이름이 `zhuzh`에서 `dadeum`으로 바뀌었습니다.
+
+**Claude Code**에서는 아래 명령을 실행하고 두 번 다시 시작합니다. 처음 다시 시작할 때 설치한 플러그인이 `dadeum`으로 바뀌고, 그다음부터 스킬이 보입니다. 켜짐 상태는 그대로입니다.
+
+```text
+/plugin marketplace update zhuzh
+```
+
+마켓플레이스는 등록할 때의 이름 `zhuzh`로 남습니다. 다음에 업데이트할 때도 이 이름으로 `claude plugin marketplace update zhuzh`와 `claude plugin update dadeum@zhuzh`를 실행합니다. 이 상태에서 새 주소를 또 등록하면 같은 플러그인이 두 번 보입니다.
+
+옛 이름을 남기고 싶지 않거나 자동으로 바뀌지 않으면 지우고 다시 설치합니다. 터미널에서 실행합니다.
+
+```text
+claude plugin marketplace remove zhuzh
+claude plugin marketplace add rnqhstmd/dadeum
+claude plugin install dadeum@dadeum
+```
+
+**팀 저장소**의 `.claude/settings.json`에 켜 둔 경우에는 자동으로 이어지지 않습니다. 한 사람이 위의 세 명령을 마지막 줄에 `--scope project`를 붙여 실행하고, 바뀐 `settings.json`을 커밋합니다. 다른 팀원도 그 커밋을 받은 뒤 같은 명령을 한 번씩 실행합니다.
+
+**Codex**는 자동으로 바뀌지 않습니다. 지우고 다시 설치합니다.
+
+```text
+codex plugin remove zhuzh@zhuzh
+codex plugin marketplace remove zhuzh
+codex plugin marketplace add rnqhstmd/dadeum
+codex plugin add dadeum@dadeum
+```
+
+부르는 이름은 `/zhuzh:design`에서 `/dadeum:design`이 됩니다. 프로젝트 `CLAUDE.md`나 권한 설정에 적어 둔 옛 이름은 직접 바꿔 주세요.
+
 ## 유지보수와 참고 문서
 
 관리자는 [rnqhstmd](https://github.com/rnqhstmd)입니다. 설치 확인, 로컬 개발 설치, 변경 반영, 검증과 릴리스는 [Claude Code·Codex 유지보수 안내](codex-skill-maintenance.md)를 참고하세요.
 
 ### 내부 구성과 실행 설정
 
-일반적인 진입점은 `zhuzh:design`과 `zhuzh:redesign`입니다. 나머지 스킬은 해당 단계의 방법론과 산출물 기준으로 사용합니다.
+진입점은 `dadeum:design` 하나입니다. 나머지 스킬은 해당 단계의 방법론과 산출물 기준으로 사용합니다.
 
 | 종류 | 이름 | 역할 |
 |---|---|---|
-| 스킬 | `zhuzh:design` | 신규 디자인의 목표 확인·기획·제작·검토 |
-| 스킬 | `zhuzh:redesign` | 기존 결과물 진단·개선·점검 전용 요청 |
+| 스킬 | `dadeum:design` | 신규 제작, 기존 결과물 개선·부분 다듬기, 점검의 경로 판정과 진행 |
+| 스킬 | `dadeum:redesign` | 이전 호출과의 호환용 별칭(직접 호출할 때만 동작) |
 | 스킬 | `design-research` | 시장·사용자·경쟁사·사례 조사 |
 | 스킬 | `design-strategy` | 문제 정의·전략·디자인 방향 수립 |
 | 스킬 | `creative-production` | 명세·카피·프롬프트·프로토타입 제작 |
@@ -197,8 +231,9 @@ Codex는 Claude 전용 에이전트 파일의 모델·스킬 자동 주입을 �
 
 | 문서 | 내용 |
 |---|---|
+| [SKILL.md](../skills/design/SKILL.md) · [FLOW-NEW.md](../skills/design/FLOW-NEW.md) · [FLOW-AUDIT.md](../skills/design/FLOW-AUDIT.md) · [FLOW-REDESIGN.md](../skills/design/FLOW-REDESIGN.md) | 경로 판정과 경로별 단계(신규, 진단·점검, 리디자인·부분 다듬기) |
 | [BRIEF-INTERVIEW.md](../skills/design/BRIEF-INTERVIEW.md) · [HOST-COMPAT.md](../skills/design/HOST-COMPAT.md) | 의도 확인, 답변 대기, 승인 재사용과 호스트 호환성 |
-| [REDESIGN-INTERVIEW.md](../skills/redesign/REDESIGN-INTERVIEW.md) | 기존 자산 인벤토리와 개선 범위 확인 |
+| [REDESIGN-INTERVIEW.md](../skills/design/REDESIGN-INTERVIEW.md) | 기존 자산 인벤토리와 개선 범위 확인 |
 | [DESIGN-IT-TWICE.md](../skills/design/DESIGN-IT-TWICE.md) | 방향 비교와 선택 후 확장 |
 | [REVIEW-AXES.md](../skills/design/REVIEW-AXES.md) | 신규 제작의 2축·기존 개선의 3축 검토, 최종 버전 근거 |
 | [PRODUCTION-HANDOFF.md](../skills/design/PRODUCTION-HANDOFF.md) | 결과물·제작 경로와 완료 상태 구분 |
@@ -224,7 +259,7 @@ Codex는 Claude 전용 에이전트 파일의 모델·스킬 자동 주입을 �
 
 ### 외부 규칙 출처와 라이선스
 
-다음 지침을 zhuzh의 단계별 규칙에 재구성해 적용했습니다. 기본 규칙 사용에 외부 스킬 설치는 필요하지 않으며, 실제 실행 도구는 가용할 때 사용합니다.
+다음 지침을 dadeum의 단계별 규칙에 재구성해 적용했습니다. 기본 규칙 사용에 외부 스킬 설치는 필요하지 않으며, 실제 실행 도구는 가용할 때 사용합니다.
 
 시각 제작 기준은 Anthropic 공식 frontend-design 원칙과 커뮤니티 taste·animate·impeccable 규칙을 선택적으로 재서술한 내용을 포함합니다. 적용 근거는 [VISUAL-CRAFT.md](../skills/design/VISUAL-CRAFT.md)에 정리되어 있습니다.
 

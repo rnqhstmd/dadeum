@@ -1,7 +1,7 @@
-# zhuzh Codex 호환 설계
+# dadeum Codex 호환 설계
 
 - 일자: 2026-09-16
-- 대상: Claude Code 플러그인 `zhuzh` 0.8.0
+- 대상: Claude Code 플러그인 `dadeum` 0.8.0
 - 상태: 구현 계획의 기준 설계
 
 ## 목표와 성공 기준
@@ -10,7 +10,7 @@
 
 성공 기준은 다음과 같다.
 
-1. `codex plugin marketplace add <repo>`과 `codex plugin add zhuzh@zhuzh`의 로컬 설치가 가능하고 새 대화에서 6개 스킬이 보인다.
+1. `codex plugin marketplace add <repo>`과 `codex plugin add dadeum@dadeum`의 로컬 설치가 가능하고 새 대화에서 6개 스킬이 보인다.
 2. 신규/개선 요청 각각에서 브리프 질문과 전략 선택을 호스트의 실제 입력 수단으로 진행한다. 입력 도구가 없거나 기능이 제한된 경우에도 대화로 선택을 받을 수 있다.
 3. Codex에서 Claude 전용 `AskUserQuestion`, `Task`, 에이전트 파일의 `model: haiku|sonnet`, `skills:` 자동 주입을 필수 전제로 삼지 않는다. 병렬 위임은 실제로 제공된 서브에이전트 도구와 사용자·프로젝트 지시가 허용하는 범위에서만 한다.
 4. 스킬을 고친 뒤 `python -m unittest discover -s tests`로 메타데이터, 기본 버전 동기화, 필수 참조, Claude 전용 도구 의존의 재발을 점검한다.
@@ -49,4 +49,4 @@ OpenAI의 [Claude 플러그인 전환 안내](https://developers.openai.com/plug
 
 Claude 플러그인의 기존 명령어와 `agents/*.md`는 보존한다. 스킬의 디자인 방법론, 품질 기준, 산출물 형식은 호환에 필요한 문장 외에는 바꾸지 않는다. 외부 MCP, 새 이미지·영상 생성 의존성, 공개 플러그인 제출, 저장소 전체 재배치는 이번 작업에 포함하지 않는다.
 
-먼저 표준 라이브러리 회귀 검사를 실패→통과 순서로 만든다. 다음에 Codex 매니페스트 검증기를 실행한다. 별도 `CODEX_HOME`을 `<temp>` 아래에 마련해 기존 사용자 설치를 건드리지 않고 로컬 마켓플레이스 설치를 확인한다. 마지막으로 새 대화에서 `zhuzh:design`과 `zhuzh:redesign`의 대표 요청을 실행해 브리프 질문, 전략 선택, 참조 파일 읽기, 위임 폴백을 점검한다. Claude Code에서는 기존 설치 경로와 두 스킬 진입 문구가 유지되는지 확인한다.
+먼저 표준 라이브러리 회귀 검사를 실패→통과 순서로 만든다. 다음에 Codex 매니페스트 검증기를 실행한다. 별도 `CODEX_HOME`을 `<temp>` 아래에 마련해 기존 사용자 설치를 건드리지 않고 로컬 마켓플레이스 설치를 확인한다. 마지막으로 새 대화에서 `dadeum:design`과 `dadeum:redesign`의 대표 요청을 실행해 브리프 질문, 전략 선택, 참조 파일 읽기, 위임 폴백을 점검한다. Claude Code에서는 기존 설치 경로와 두 스킬 진입 문구가 유지되는지 확인한다.

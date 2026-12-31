@@ -1,18 +1,18 @@
-# zhuzh Codex Compatibility Implementation Plan
+# dadeum Codex Compatibility Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** `zhuzh` 0.8.0을 Claude Code와 Codex에서 같은 스킬 흐름으로 설치·실행하고, 이후 스킬 수정 시 두 호스트의 호환을 검증하는 참고문서와 검사를 남긴다.
+**Goal:** `dadeum` 0.8.0을 Claude Code와 Codex에서 같은 스킬 흐름으로 설치·실행하고, 이후 스킬 수정 시 두 호스트의 호환을 검증하는 참고문서와 검사를 남긴다.
 
 **Architecture:** 기존 `.claude-plugin/marketplace.json`과 6개 스킬을 재사용하고 `.codex-plugin/plugin.json`만 추가한다. 실행 시 필요한 호스트 차이는 `HOST-COMPAT.md`에 모으고, 오케스트레이터와 질문 참조 파일은 실제 제공된 도구로 동작하도록 고친다. 전문가 절차는 기존 방법론 스킬에 넣어 Claude 에이전트 frontmatter 없이도 실행되게 한다.
 
 **Tech Stack:** Markdown/YAML frontmatter, JSON 매니페스트, Python 표준 라이브러리 `unittest`, Codex CLI/Claude Code CLI.
 
-**Spec:** `docs/superpowers/specs/2026-09-16-zhuzh-codex-compat-design.md`
+**Spec:** `docs/superpowers/specs/2026-09-16-dadeum-codex-compat-design.md`
 
 ## Global Constraints
 
-- 현재 Claude 플러그인 `name`은 `zhuzh`, `version`은 `0.8.0`이다. Codex 매니페스트도 같은 이름·기본 버전을 사용한다. 로컬 재설치용 `+codex.<cachebuster>` 접미사는 허용한다.
+- 현재 Claude 플러그인 `name`은 `dadeum`, `version`은 `0.8.0`이다. Codex 매니페스트도 같은 이름·기본 버전을 사용한다. 로컬 재설치용 `+codex.<cachebuster>` 접미사는 허용한다.
 - 기존 `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `agents/*.md`, 6개 스킬 이름과 디자인 산출물 형식을 보존한다.
 - 이번 범위는 저장소 기반 로컬 설치·실행이다. 공개 디렉터리 제출, 새 MCP·생성 의존성, 저장소 재배치는 포함하지 않는다.
 - Python 표준 라이브러리 외의 새 테스트 의존성을 추가하지 않는다.
@@ -89,13 +89,13 @@ Expected: `.codex-plugin/plugin.json`이 없어 `FileNotFoundError`로 FAIL.
 
 ```json
 {
-  "name": "zhuzh",
+  "name": "dadeum",
   "version": "0.8.0",
   "description": "BX·그래픽·UX/UI·영상 디자인의 브리프, 리서치, 전략, 제작, 검수를 돕는 스킬 패키지",
   "author": { "name": "rnqhstmd" },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Zhuzh",
+    "displayName": "Dadeum",
     "shortDescription": "디자인 브리프부터 제작·검수까지",
     "longDescription": "신규 디자인과 리디자인을 위한 조사, 전략, 제작, 검수 워크플로",
     "developerName": "rnqhstmd",
@@ -355,7 +355,7 @@ Expected: 깨진 상대 링크가 있으면 FAIL; 해당 링크를 실제 파일
 `docs/codex-skill-maintenance.md`에 다음 내용을 작성한다. 공통 변경 순서와 파일·명령을 유지한다.
 
 ```markdown
-# zhuzh:design 스킬 수정 시 Claude Code·Codex 호환 참고
+# dadeum:design 스킬 수정 시 Claude Code·Codex 호환 참고
 
 ## 수정 순서
 1. 변경할 `skills/<name>/SKILL.md`의 `name`·`description`과 참조 파일을 확인한다. 새 스킬은 `skills/<name>/SKILL.md`에 두고 두 호스트에서 자동 발견되는지 검사한다.
@@ -371,11 +371,11 @@ Expected: 깨진 상대 링크가 있으면 FAIL; 해당 링크를 실제 파일
 `git diff --check`
 
 ## 로컬 설치와 갱신
-새 `CODEX_HOME`을 `<temp>` 아래에 지정해 기존 설치를 분리한 뒤 `codex plugin marketplace add <repo> --json`, `codex plugin add zhuzh@zhuzh --json`, `codex plugin list`를 실행한다. 실제 사용자 환경에서 업데이트할 때는 `python ~/.codex/skills/.system/plugin-creator/scripts/read_marketplace_name.py --marketplace-path <repo>/.claude-plugin/marketplace.json`으로 이름을 확인하고 `python ~/.codex/skills/.system/plugin-creator/scripts/update_plugin_cachebuster.py <repo>`으로 Codex 매니페스트의 접미사를 갱신한다. `python -m unittest discover -s tests -v`로 기본 버전 동기화를 확인한 뒤 `codex plugin add zhuzh@zhuzh`을 실행하고 새 대화에서 스킬 목록과 신규/개선 대표 요청을 확인한다. Claude Code는 기존 `/plugin marketplace add`와 `/plugin install zhuzh@zhuzh` 경로를 확인한다.
+새 `CODEX_HOME`을 `<temp>` 아래에 지정해 기존 설치를 분리한 뒤 `codex plugin marketplace add <repo> --json`, `codex plugin add dadeum@dadeum --json`, `codex plugin list`를 실행한다. 실제 사용자 환경에서 업데이트할 때는 `python ~/.codex/skills/.system/plugin-creator/scripts/read_marketplace_name.py --marketplace-path <repo>/.claude-plugin/marketplace.json`으로 이름을 확인하고 `python ~/.codex/skills/.system/plugin-creator/scripts/update_plugin_cachebuster.py <repo>`으로 Codex 매니페스트의 접미사를 갱신한다. `python -m unittest discover -s tests -v`로 기본 버전 동기화를 확인한 뒤 `codex plugin add dadeum@dadeum`을 실행하고 새 대화에서 스킬 목록과 신규/개선 대표 요청을 확인한다. Claude Code는 기존 `/plugin marketplace add`와 `/plugin install dadeum@dadeum` 경로를 확인한다.
 
 ## 대표 시나리오
-- 신규: `$zhuzh:design 단일 화면의 새 UX/UI 디자인, 핵심 모드` → 브리프 질문·전략 선택·제작·2축 검수.
-- 개선: `$zhuzh:redesign 기존 랜딩 화면 개선, 핵심 모드` → 자산 인벤토리·개선 브리프·before/after·3축 검수.
+- 신규: `$dadeum:design 단일 화면의 새 UX/UI 디자인, 핵심 모드` → 브리프 질문·전략 선택·제작·2축 검수.
+- 개선: `$dadeum:redesign 기존 랜딩 화면 개선, 핵심 모드` → 자산 인벤토리·개선 브리프·before/after·3축 검수.
 - 서브에이전트 도구가 없는 세션: 같은 두 요청에서 주 에이전트 폴백이 완료 기준을 유지하는지 확인한다.
 
 ## 근거
@@ -396,10 +396,10 @@ Expected: 깨진 상대 링크가 있으면 FAIL; 해당 링크를 실제 파일
 
 ```powershell
 codex plugin marketplace add <repo>
-codex plugin add zhuzh@zhuzh
+codex plugin add dadeum@dadeum
 ```
 
-새 대화에서 `$zhuzh:design` 또는 `$zhuzh:redesign`을 호출한다. 스킬 수정·버전 동기화·재설치 검증은 [Codex 호환 수정 참고](docs/codex-skill-maintenance.md)를 따른다.
+새 대화에서 `$dadeum:design` 또는 `$dadeum:redesign`을 호출한다. 스킬 수정·버전 동기화·재설치 검증은 [Codex 호환 수정 참고](docs/codex-skill-maintenance.md)를 따른다.
 ````
 
 - [ ] **Step 5: 자동 검사와 로컬 Codex 설치를 검증한다**
@@ -416,13 +416,13 @@ Expected: PASS.
 분리된 테스트 홈에서 다음 PowerShell 명령을 순서대로 실행한다. 로컬 마켓플레이스 소스이므로 네트워크를 요구하지 않는다.
 
 ```powershell
-$env:CODEX_HOME = '<temp>/zhuzh-codex-smoke'
+$env:CODEX_HOME = '<temp>/dadeum-codex-smoke'
 codex.cmd plugin marketplace add <repo> --json
-codex.cmd plugin add zhuzh@zhuzh --json
+codex.cmd plugin add dadeum@dadeum --json
 codex.cmd plugin list
 ```
 
-Expected: `codex plugin list`에 `zhuzh`가 설치됨. 새 Codex 대화에서 `/skills`로 6개 스킬 발견을 확인하고 대표 시나리오의 질문·전략 선택·참조 파일 읽기·위임 폴백을 점검한다. Claude Code에서는 `/zhuzh:design`, `/zhuzh:redesign` 진입이 유지되는지 확인한다. 세션 도구가 실제 사용자 대화를 열 수 없으면 설치·정적 검사까지의 증거와 수동 시나리오를 구분해 보고한다.
+Expected: `codex plugin list`에 `dadeum`이 설치됨. 새 Codex 대화에서 `/skills`로 6개 스킬 발견을 확인하고 대표 시나리오의 질문·전략 선택·참조 파일 읽기·위임 폴백을 점검한다. Claude Code에서는 `/dadeum:design`, `/dadeum:redesign` 진입이 유지되는지 확인한다. 세션 도구가 실제 사용자 대화를 열 수 없으면 설치·정적 검사까지의 증거와 수동 시나리오를 구분해 보고한다.
 
 - [ ] **Step 6: 이 태스크 파일만 커밋한다**
 
@@ -435,4 +435,4 @@ git -c safe.directory=<repo> commit -m "docs: document dual-host skill maintenan
 
 - 성공 기준 1은 Task 1·4, 2와 3은 Task 2·3·4, 4와 5는 Task 1·4에 대응한다.
 - 신규 매니페스트와 테스트 모듈의 키·상수·경로는 Task 1에서 정의하고 이후 태스크가 그대로 쓴다.
-- 실행 전 `docs/superpowers/specs/2026-09-16-zhuzh-codex-compat-design.md`와 이 계획을 함께 읽는다.
+- 실행 전 `docs/superpowers/specs/2026-09-16-dadeum-codex-compat-design.md`와 이 계획을 함께 읽는다.

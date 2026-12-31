@@ -1,7 +1,7 @@
 # taste·impeccable 선택 도입(Selective Adoption) 설계
 
 - **일자**: 2026-07-29
-- **대상**: zhuzh 시각 크래프트·품질 루프·제작·검수 레이어
+- **대상**: dadeum 시각 크래프트·품질 루프·제작·검수 레이어
 - **상태**: 승인됨 — 브랜치 `feat/selective-adopt-taste-impeccable`(v0.7 머지 후 main에서 분기)
 - **버전 영향**: 0.7.0 → 0.8.0 (사용자향 품질 능력 추가 = minor)
 - **선행 조건**: v0.7(MengTo 흡수, `feat/absorb-mengto-rules`) 구현·머지 후 착수 — 양쪽이 VISUAL-CRAFT §1을 만지므로 순서 고정
@@ -13,7 +13,7 @@ taste-skill(Leonxlnx, MIT)·impeccable(pbakaus, Apache 2.0)에서 **결과물 �
 ## 배경 / 결정
 
 - 조사: 병렬 리서치 에이전트 2개가 두 저장소 원문 전량 확인(taste SKILL.md v2 1,215줄, impeccable 탐지 레지스트리 60규칙 = slop 33 + quality 27).
-- **판정 1 — impeccable은 린터가 아니라 경쟁 파이프라인**(플레이북 35+, 서브에이전트 4, PostToolUse/Stop 훅). 시스템 도입 시 zhuzh:design의 전략→제작→검수와 역할 중복 + 훅이 "브리프 우선" 원칙과 충돌. → 시스템 도입 기각, 규칙과 CLI만 취함.
+- **판정 1 — impeccable은 린터가 아니라 경쟁 파이프라인**(플레이북 35+, 서브에이전트 4, PostToolUse/Stop 훅). 시스템 도입 시 dadeum:design의 전략→제작→검수와 역할 중복 + 훅이 "브리프 우선" 원칙과 충돌. → 시스템 도입 기각, 규칙과 CLI만 취함.
 - **판정 2 — taste는 v0.6에서 다이얼·일관성 잠금만 흡수**했고, 구체 수치·금지 목록 델타가 크게 남아 있음.
 - **사용자 결정: 통째 흡수 대신 선택 도입.** 선별 기준 3개 — (1) 우리 레그(Gemini 웹 생성 프롬프트 패키지·코드 렌더)에 적용 가능, (2) 기존 규격이 못 잡는 델타, (3) 유행이 아닌 내구성 있는 규칙.
 

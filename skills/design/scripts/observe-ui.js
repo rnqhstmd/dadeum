@@ -1,7 +1,7 @@
-/* Read-only browser observation. Call zhuzhObserveUI({root: '#target'}) in an existing browser. */
+/* Read-only browser observation. Call dadeumObserveUI({root: '#target'}) in an existing browser. */
 (function (host) {
   "use strict";
-  function zhuzhObserveUI(options = {}) {
+  function dadeumObserveUI(options = {}) {
     const bounded = (value, fallback, max) => {
       const n = value === undefined ? fallback : value;
       if (!Number.isInteger(n) || n < 1 || n > max) throw new Error("Invalid observation limit");
@@ -103,6 +103,6 @@
         .map((members) => ({ count: members.length, members })),
     };
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = zhuzhObserveUI;
-  else host.zhuzhObserveUI = zhuzhObserveUI;
+  if (typeof module !== "undefined" && module.exports) module.exports = dadeumObserveUI;
+  else host.dadeumObserveUI = dadeumObserveUI;
 })(globalThis);

@@ -264,10 +264,10 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 - [ ] **Step 1: creative-production 제작 원칙에 자체 점검 불릿 추가**
 
-`- UI·그래픽·코드 렌더 산출물은 zhuzh:design 스킬의 VISUAL-CRAFT 규격을 따른다 — …` 불릿 바로 뒤에 추가:
+`- UI·그래픽·코드 렌더 산출물은 dadeum:design 스킬의 VISUAL-CRAFT 규격을 따른다 — …` 불릿 바로 뒤에 추가:
 
 ```markdown
-- UI·그래픽·코드 렌더·Gemini 웹 생성 산출물은 완료 전 zhuzh:design 스킬의 ANTI-TELL-CHECKLIST(요소·카피·구조 텔 점검표)를 1회 자체 점검한다 — 걸린 항목은 수정하거나, 브리프가 요구한 선택이면 근거를 "자체 검수 결과"에 기록한다.
+- UI·그래픽·코드 렌더·Gemini 웹 생성 산출물은 완료 전 dadeum:design 스킬의 ANTI-TELL-CHECKLIST(요소·카피·구조 텔 점검표)를 1회 자체 점검한다 — 걸린 항목은 수정하거나, 브리프가 요구한 선택이면 근거를 "자체 검수 결과"에 기록한다.
 ```
 
 - [ ] **Step 2: creative-review 시각 완성도 절 보강**
@@ -385,7 +385,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 
 - [ ] **Step 1: 리뷰 서브에이전트 1개 스폰**
 
-프롬프트 요지: "브랜치 `feat/selective-adopt-taste-impeccable`의 변경(ANTI-TELL-CHECKLIST.md 신규 + VISUAL-CRAFT·VISUAL-QUALITY·creative-production·creative-review·zhuzh:design SKILL·zhuzh:redesign SKILL·README·plugin.json 보강)을 스펙 `docs/superpowers/specs/2026-07-29-selective-adopt-taste-impeccable-design.md` 대비 검수하라. 확인: (1) MIT·Apache 원문 문장 복붙 없이 재서술인가, (2) 하드 밴이 아니라 '브리프 우선' 프레임인가(체크리스트·detect 게이트 모두), (3) '3대/3종' 잔존 표기 0건·'4대/4종' 정합, (4) 교차 링크(VISUAL-CRAFT↔ANTI-TELL↔VISUAL-QUALITY, production/review의 상대경로) 실재, (5) detect가 설치·훅 없는 선택 게이트로만 서술됐는가, (6) 버전 0.8.0 정합, (7) 기존 문단 훼손·문체 이탈. Critical/Major/Minor로 보고."
+프롬프트 요지: "브랜치 `feat/selective-adopt-taste-impeccable`의 변경(ANTI-TELL-CHECKLIST.md 신규 + VISUAL-CRAFT·VISUAL-QUALITY·creative-production·creative-review·dadeum:design SKILL·dadeum:redesign SKILL·README·plugin.json 보강)을 스펙 `docs/superpowers/specs/2026-07-29-selective-adopt-taste-impeccable-design.md` 대비 검수하라. 확인: (1) MIT·Apache 원문 문장 복붙 없이 재서술인가, (2) 하드 밴이 아니라 '브리프 우선' 프레임인가(체크리스트·detect 게이트 모두), (3) '3대/3종' 잔존 표기 0건·'4대/4종' 정합, (4) 교차 링크(VISUAL-CRAFT↔ANTI-TELL↔VISUAL-QUALITY, production/review의 상대경로) 실재, (5) detect가 설치·훅 없는 선택 게이트로만 서술됐는가, (6) 버전 0.8.0 정합, (7) 기존 문단 훼손·문체 이탈. Critical/Major/Minor로 보고."
 
 - [ ] **Step 2: Critical/Major 수정**
 
@@ -412,7 +412,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 - VISUAL-CRAFT §1 퍼플 콤보·프리미엄 소비재 신호·팔레트 재사용 금지·링크, §3 Fraunces·Instrument Serif, §6 링크 → Task 2 ✓
 - VISUAL-QUALITY 기계 바닥(WCAG·크기·행간·줄길이 등) + detect 선택 게이트(조건·명령·해석·기각·톤 시너지·폴백) → Task 3 ✓
 - creative-production 자체 점검 1줄 + creative-review 검수 항·detect 해석 → Task 4 ✓
-- 배달(zhuzh:design·zhuzh:redesign SKILL)·README·plugin.json 0.8.0·marketplace → Task 5 ✓
+- 배달(dadeum:design·dadeum:redesign SKILL)·README·plugin.json 0.8.0·marketplace → Task 5 ✓
 - 실행 방식(리뷰 서브에이전트 1개) → Task 6 ✓
 - 스펙의 기각 목록(훅·플레이북·PRODUCT.md·코드 레시피·다이얼 수치화·설치 프롬프트)은 태스크에 없음 = 의도된 제외 ✓
 

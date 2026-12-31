@@ -1,7 +1,7 @@
 # 디자인 톤 기준(Design Tone Anchor) 통합 설계
 
 - **일자**: 2026-07-24
-- **대상**: zhuzh:design / zhuzh:redesign 오케스트레이터
+- **대상**: dadeum:design / dadeum:redesign 오케스트레이터
 - **상태**: 승인됨(방향 승인 후 스펙화) — 브랜치 `feat/design-tone-anchor`
 - **버전 영향**: 0.4.0 → 0.5.0 (사용자향 신규 능력 추가 = minor)
 
@@ -36,30 +36,30 @@
 
 ### ① 인테이크 (단계 0) — 두 스킬 공통
 
-- **zhuzh:design BRIEF-INTERVIEW.md**: "사실 수집"에서 톤 기준 파일을 능동 탐색하고, 없으면 첫 라운드에 **중류 제약 질문**으로 묻는다(하류 스타일 질문 아님 — "포지셔닝 전 컬러 3안 금지" 규칙 위반 아님).
-- **zhuzh:redesign REDESIGN-INTERVIEW.md**: "자산 인벤토리"에 톤 기준 파일을 포함시키고, 없으면 자료 요청 라운드에 함께 요청한다.
+- **dadeum:design BRIEF-INTERVIEW.md**: "사실 수집"에서 톤 기준 파일을 능동 탐색하고, 없으면 첫 라운드에 **중류 제약 질문**으로 묻는다(하류 스타일 질문 아님 — "포지셔닝 전 컬러 3안 금지" 규칙 위반 아님).
+- **dadeum:redesign REDESIGN-INTERVIEW.md**: "자산 인벤토리"에 톤 기준 파일을 포함시키고, 없으면 자료 요청 라운드에 함께 요청한다.
 - 첨부 시: 파일을 정독→**팔레트(hex)·타이포·톤 키워드·형태(radius) 요약 추출**→브리프에 **`디자인 톤 기준`** 항목으로 강도와 함께 박는다. 원본 파일 경로는 제작이 그대로 인용할 정본으로 보존.
 - 파싱: DESIGN.md는 마크다운이라 **Read로 충분**. frontmatter 토큰이 있으면 그것을, 없으면 본문/브랜드 가이드 산문에서 추출. 별도 코드 파서 없음.
 
-### ② 전략 (zhuzh:design 단계 2 / zhuzh:redesign 단계 3)
+### ② 전략 (dadeum:design 단계 2 / dadeum:redesign 단계 3)
 
 - 톤 기준이 있으면 팔레트·타이포·톤·형태는 **탐색 축이 아니라 제약**.
 - Design-It-Twice(및 redesign의 3안)는 콘셉트·구조를 그 제약 안에서 탐색.
 - hard: 이탈 시 근거 + 전략 게이트 승인. soft: 이탈 허용하되 근거 기록.
 
-### ③ 제작 (zhuzh:design 단계 3 / zhuzh:redesign 단계 4)
+### ③ 제작 (dadeum:design 단계 3 / dadeum:redesign 단계 4)
 
 - hex·폰트·spacing·radius를 톤 기준 파일에서 **그대로** 가져와 명세에 박는다. ← "색 조합 조잡함"을 직접 해결하는 지점.
 - **보너스**: 그 팔레트를 PROMPT-PLAYBOOK §2.3 공통 스타일 블록의 hex 소스로 주입 → Gemini 이미지도 같은 톤.
 
-### ④ 검수 (zhuzh:design 단계 4 / zhuzh:redesign 단계 5)
+### ④ 검수 (dadeum:design 단계 4 / dadeum:redesign 단계 5)
 
 - **톤 기준 준수 점검**을 축 A(전략 일치) 입력에 추가: 산출물이 톤 기준 토큰을 지켰는가.
 - hard: 근거 없는 이탈 = 결함. soft: 이탈이 근거와 함께 기록됐는지 확인.
 
 ## 규칙 중앙화
 
-규칙을 파일마다 복붙하지 않는다. **신규 참조 파일 `skills/design/DESIGN-TONE-ANCHOR.md`** 하나에 정의(톤 기준 정의 / 인테이크·파싱 / 구속 강도 / 단계별 흐름 / designmd.co 안내 / 부재 시 우아한 동작)하고, 나머지 파일은 이를 링크로 참조한다(PROMPT-PLAYBOOK·VISUAL-QUALITY와 동일 패턴). zhuzh:redesign은 `../design/DESIGN-TONE-ANCHOR.md`로 교차 참조(기존 관례).
+규칙을 파일마다 복붙하지 않는다. **신규 참조 파일 `skills/design/DESIGN-TONE-ANCHOR.md`** 하나에 정의(톤 기준 정의 / 인테이크·파싱 / 구속 강도 / 단계별 흐름 / designmd.co 안내 / 부재 시 우아한 동작)하고, 나머지 파일은 이를 링크로 참조한다(PROMPT-PLAYBOOK·VISUAL-QUALITY와 동일 패턴). dadeum:redesign은 `../design/DESIGN-TONE-ANCHOR.md`로 교차 참조(기존 관례).
 
 ## 변경 파일
 
@@ -81,13 +81,13 @@
 ## 확정된 기본값(사용자 재정의 가능)
 
 - 구속 강도: 자체 브랜드 = hard, 카탈로그/열망 = soft, 첨부 시 확정.
-- 적용 범위: zhuzh:design·zhuzh:redesign 둘 다.
+- 적용 범위: dadeum:design·dadeum:redesign 둘 다.
 - 버전: 0.5.0(additive minor).
 
 ## 실행 이력 메모
 
 - 최초 브랜치를 낡은 로컬 main(v0.3.0) 위에서 떠 작업을 시작했으나, 원격 origin/main이 v0.4.0(+ A/B 원칙)까지 머지된 최신본임을 확인하고 로컬 main을 origin/main으로 정렬한 뒤 브랜치를 v0.4 베이스로 리베이스했다.
-- 초기 조사에서 "REVIEW-AXES.md에 핵심 모드 조항이 없다(dangling reference)"고 본 것은 v0.3.0판을 읽은 착오였다 — v0.4판에는 조항이 존재하며 zhuzh:design SKILL 단계 4의 참조는 정상이다.
+- 초기 조사에서 "REVIEW-AXES.md에 핵심 모드 조항이 없다(dangling reference)"고 본 것은 v0.3.0판을 읽은 착오였다 — v0.4판에는 조항이 존재하며 dadeum:design SKILL 단계 4의 참조는 정상이다.
 
 ## 실행 방식 판단
 

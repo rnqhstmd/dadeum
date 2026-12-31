@@ -1,4 +1,4 @@
-# zhuzh v0.11 — 모션(UI·영상) 흡수 · 사용자 입력 가이드 · 점검 전용 모드
+# dadeum v0.11 — 모션(UI·영상) 흡수 · 사용자 입력 가이드 · 점검 전용 모드
 
 - 날짜: 2026-10-15
 - 기준: origin/main 2be3a81 (plugin 0.10.0) → 목표 0.11.0
@@ -6,7 +6,7 @@
 
 ## 1. 결정 사항 (사용자 확정)
 
-1. **점검 전용은 zhuzh:redesign의 모드**로 둔다 — 점검 후 "여기서 끝 / 이어서 리디자인" 게이트로 단계 3에 합류(진단 재실행 없음).
+1. **점검 전용은 dadeum:redesign의 모드**로 둔다 — 점검 후 "여기서 끝 / 이어서 리디자인" 게이트로 단계 3에 합류(진단 재실행 없음).
 2. **high-end-visual-design은 선택형 프리셋**으로 흡수 — 브리프가 프리미엄·럭셔리·하이엔드를 요구할 때만.
 3. **다이얼은 따로 묻지 않고 전략안 미리보기에 표기** — 안 선택 = 다이얼 확정.
 4. **영상·모션 그래픽 보강** — UI 모션(emil)과 영상 모션 규칙을 분리.
@@ -41,7 +41,7 @@
   - A6 금지: `transition: all`, width·height·padding·margin 애니메이션(transform·opacity만), 빠르게 반복 발동되는 요소의 keyframes(중단 가능한 transition 사용), stagger 항목 간 80ms 초과·stagger가 인터랙션을 막는 것.
   - A7 스프링: 드래그 모멘텀·중단 가능한 제스처에만. bounce 0.1–0.3, 기능성 데이터 표시(차트·잔액)에는 쓰지 않는다.
   - A8 reduced-motion: "0이 아니라 덜" — opacity·색 전환은 유지, 이동·확대·패럴랙스 제거.
-- **§B 모션 그래픽·영상** (신설, zhuzh 자체 규칙)
+- **§B 모션 그래픽·영상** (신설, dadeum 자체 규칙)
   - B1 시간 단위는 프레임: fps(24/30/60)를 명세에 고정, 씬 길이를 `초(프레임)`로 병기, 씬 합 = 러닝타임을 프레임 단위로 검산.
   - B2 가독 시간: 화면 텍스트는 등장 연출이 끝난 뒤 정지 홀드를 둔다. 홀드 길이는 "소리 내어 두 번 읽을 수 있는 시간"을 기본으로 하고, 명세에 텍스트별 홀드 초를 적는다(고정 수치 규칙은 두지 않는다 — 출처 미확정).
   - B3 이징 어휘(UI와 별도): 진입 감속, 퇴장 가속 허용, 강조 오버슈트 허용, 등속(티커·롤링). 같은 역할의 모션은 같은 곡선.
@@ -50,7 +50,7 @@
   - B6 플랫폼 안전영역: 세로형 숏폼(Reels·Shorts·TikTok)은 상하단·우측 UI 영역에 자막·CTA·로고를 두지 않는다. 게시 플랫폼을 명세에 적고 안전영역 가이드를 렌더 확인에 쓴다.
   - B7 절제: VISUAL-CRAFT §5를 시간축에 적용 — 시그니처 모션 1개, 나머지는 조용히.
   - B8 코드 렌더 도구: Remotion(설치돼 있고 공식 Remotion 스킬이 호스트에 있으면 그 지침을 선택 참조)·FFmpeg. 없으면 설치를 강제하지 않고 PRODUCTION-HANDOFF의 다른 경로를 안내.
-- **§C 모션 점검 출력 형식**: 이슈당 1행 표 `요소·위치 | Before | After | Why`. "Before:/After:" 줄 나열 금지. zhuzh:redesign 제작 기록(before → after → 근거)과 같은 축.
+- **§C 모션 점검 출력 형식**: 이슈당 1행 표 `요소·위치 | Before | After | Why`. "Before:/After:" 줄 나열 금지. dadeum:redesign 제작 기록(before → after → 근거)과 같은 축.
 - **출처** 절: emil-design-eng(MIT) 재서술 고지, §B는 자체 규칙.
 
 ### 3.2 `VISUAL-CRAFT.md`
@@ -66,7 +66,7 @@
 
 ### 3.3 `VISUAL-QUALITY.md`
 
-- 수정 회차를 **polish 패스**로 명명(진단 = audit, 읽기 전용 / 수정 회차 = polish). 심각도 대응표: P0 ≈ Critical(과업 차단), P1 ≈ Critical/Major(접근성 실패), P2 ≈ Major, P3 ≈ Minor — zhuzh 체계 유지.
+- 수정 회차를 **polish 패스**로 명명(진단 = audit, 읽기 전용 / 수정 회차 = polish). 심각도 대응표: P0 ≈ Critical(과업 차단), P1 ≈ Critical/Major(접근성 실패), P2 ≈ Major, P3 ≈ Minor — dadeum 체계 유지.
 - 크래프트 비평 항목의 모션 줄을 MOTION §A로 연결.
 - **여정 시나리오**: 브리프·개선 브리프의 `핵심 여정`(예: 메인 → 상세 → 장바구니)을 모바일(375×812)·데스크톱 대표 폭에서 실제 클릭으로 따라간다. Playwright MCP가 가용하면 조작은 접근성 스냅샷 기준, 스크린샷은 시각 확인용으로 구분하고 콘솔 오류를 수집해 실행 검증 로그에 남긴다.
 - **Playwright 미가용 안내**: UI 코드 산출물인데 브라우저 자동화가 없으면 폴백하되, 설치 방법(Claude Code: `claude mcp add playwright npx @playwright/mcp@latest`, Codex: 호스트의 MCP 설정 방법)을 **세션당 1회** 안내한다. 자동 설치 금지.
@@ -86,12 +86,12 @@
 - **"피할 것" 문항** (중류): 하류 스타일 선택이 아니라 제약 질문. 옵션은 VISUAL-CRAFT §1 기본 룩(크림+세리프 / 다크+형광 / AI 보라 그라데이션 / 중앙 정렬 히어로 등)에서 매체에 맞는 3~4개, 복수 선택 가능함을 밝히고, 호스트가 시각 미리보기를 지원하면 각 룩의 간단한 레이아웃 스케치를 준다. 사용자가 요청에 "X 말고"를 이미 썼으면 묻지 않는다.
 - **톤 기준 문항 확장**: "없음" 선택지 설명에 DESIGN.md 고르는 곳(designmd.co, awesome-design-md)을 적는다.
 - **핵심 여정** (UX/UI): 브리프 양식에 `핵심 여정(검증 시나리오)` 항목 추가 — 자료로 알 수 있으면 직접 기록, 모르면 화면 목적 질문과 함께 묻는다.
-- **DESIGN-IT-TWICE / zhuzh:redesign 단계 3**: 각 안에 `다이얼 VARIANCE·MOTION·DENSITY 값 + 한 줄 근거`를 포함하고, 선택지 미리보기(호스트 지원 시) 또는 선택지 설명에 표기. 같은 게이트에 **모션 범위** 문항을 붙인다(모션 있는 산출물일 때만): UI = 피드백만 / 진입 연출 / 스크롤 연출, 영상 = 정적+컷 편집 / 키네틱 타이포 / 풀 모션 그래픽. 첫 옵션은 화면 목적 기반 추천.
+- **DESIGN-IT-TWICE / dadeum:redesign 단계 3**: 각 안에 `다이얼 VARIANCE·MOTION·DENSITY 값 + 한 줄 근거`를 포함하고, 선택지 미리보기(호스트 지원 시) 또는 선택지 설명에 표기. 같은 게이트에 **모션 범위** 문항을 붙인다(모션 있는 산출물일 때만): UI = 피드백만 / 진입 연출 / 스크롤 연출, 영상 = 정적+컷 편집 / 키네틱 타이포 / 풀 모션 그래픽. 첫 옵션은 화면 목적 기반 추천.
 - **design-strategy/SKILL.md** 콘셉트 형식에 다이얼 값·모션 범위 필드 추가.
 - **PRODUCTION-HANDOFF.md**: 영상 코드 렌더 선택 시 fps·게시 플랫폼을 확인(브리프에 있으면 생략). UI 프로토타입·코드 렌더 선택 시 `검증 여정` 확인(브리프의 핵심 여정 재사용, 없으면 묻는다).
 - **DESIGN-TONE-ANCHOR.md**: §1 허용 포맷에 awesome-design-md 9절 포맷 매핑(Visual Theme & Atmosphere→톤 키워드, Color Palette & Roles→팔레트, Typography Rules→타이포, Component Stylings·Depth & Elevation·Layout Principles→형태, Do's and Don'ts→금지, Responsive Behavior→반응형, Agent Prompt Guide→제작 프롬프트 참고). §3 안내에 awesome-design-md 추가. 타 사이트 DESIGN.md는 soft 기본 + REFERENCE-DRIVEN 저작권 가드.
 
-### 3.6 zhuzh:redesign 점검 전용 모드
+### 3.6 dadeum:redesign 점검 전용 모드
 
 - 모드 결정에 세 번째 축 **범위**: 인자에 "점검"·"감사"·"audit"·"점검만"이 있거나 요청이 점검·테스트만 요구하면 **점검 전용**. 진행 모드(전체/핵심)와 별개 축이다.
 - 흐름: 단계 0 자산 인벤토리(전수) + **경량 개선 브리프**(점검 대상: 시각·UX / 모션 / AI 티 / 실행 여정 중 복수, 대상 화면·URL, 기기 — 1라운드) → 승인 → 단계 1 진단(기존 규칙 그대로, 모션 대상이면 MOTION.md, 여정 대상이면 VISUAL-QUALITY 여정 시나리오) → 진단 보고(모션은 §C 표, 그 외는 기존 진단표) → **이어가기 게이트**: 여기서 종료 / 이어서 리디자인(단계 2 또는 3으로 합류, 진단 재사용) / 지적 항목만 바로 수정(polish — 최소 개입 A안으로 간주해 단계 4 제작→단계 5 검수, 전략 선택 게이트는 이 선택으로 갈음했음을 기록).

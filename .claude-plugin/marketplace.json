@@ -1,12 +1,15 @@
 {
-  "name": "zhuzh",
+  "name": "dadeum",
   "description": "브랜드·그래픽·UX/UI·영상의 기획, 제작, 개선과 품질 검토를 지원하는 디자인 워크플로.",
   "owner": {
     "name": "rnqhstmd"
   },
+  "renames": {
+    "zhuzh": "dadeum"
+  },
   "plugins": [
     {
-      "name": "zhuzh",
+      "name": "dadeum",
       "source": "./",
       "description": "브랜드·그래픽·UX/UI·영상의 기획, 제작, 개선과 품질 검토를 지원하는 디자인 워크플로."
     }

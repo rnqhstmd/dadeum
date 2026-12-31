@@ -144,7 +144,7 @@ def make_args(root):
 
 
 def emit_turn(prompt, cwd, state, session="same-session", usage=None):
-    nonce = prompt.split("ZHUZH_EVAL_NONCE=", 1)[1].splitlines()[0]
+    nonce = prompt.split("DADEUM_EVAL_NONCE=", 1)[1].splitlines()[0]
     (cwd / runner.STATE_FILE).write_text(json.dumps({
         "protocol": runner.PROTOCOL, "nonce": nonce, **state}), encoding="utf-8")
     events = [{"type": "thread.started", "thread_id": session}]

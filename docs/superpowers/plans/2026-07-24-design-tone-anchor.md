@@ -11,7 +11,7 @@
 - designmd.co 자동 당김·MCP 의존 금지. 카탈로그는 "골라서 첨부할 출발점"으로 안내만.
 - 톤 기준은 선택 — 부재 시 파이프라인은 평소대로 동작(우아한 부재).
 - 게이트(브리프 승인·전략 선택·실물 제작) 불변. 톤 기준은 게이트를 추가하지 않는다.
-- zhuzh:redesign은 `../design/DESIGN-TONE-ANCHOR.md` 교차 참조(기존 관례).
+- dadeum:redesign은 `../design/DESIGN-TONE-ANCHOR.md` 교차 참조(기존 관례).
 
 ---
 
@@ -35,14 +35,14 @@
 - 자료 요청 목록에 톤 기준 파일 추가.
 - 개선 브리프 양식에 `디자인 톤 기준` 항목 추가.
 
-## Task 4: zhuzh:design SKILL.md 단계 조항
+## Task 4: dadeum:design SKILL.md 단계 조항
 
 **Files:** Modify `skills/design/SKILL.md`
 - 단계 2(Strategy): 톤 기준 있으면 팔레트·타이포·톤·형태는 제약. hard 이탈은 게이트 승인.
 - 단계 3(Production): 위임에 원본 경로 전달, hex/폰트 그대로 인용, Gemini 병행 시 팔레트 주입.
 - 단계 4(Review): 축 A에 톤 준수 점검 포함.
 
-## Task 5: zhuzh:redesign SKILL.md 단계 조항
+## Task 5: dadeum:redesign SKILL.md 단계 조항
 
 **Files:** Modify `skills/redesign/SKILL.md`
 - 단계 3(개선 전략): 3안 모두 톤 기준 제약.

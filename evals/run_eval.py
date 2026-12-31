@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zhuzh 평가 러너 — Codex CLI 비대화 실행으로 시나리오를 돌리고 실행량을 기록한다.
+"""dadeum 평가 러너 — Codex CLI 비대화 실행으로 시나리오를 돌리고 실행량을 기록한다.
 
 표준 라이브러리만 사용한다. 실제 codex 호출 없이 명령만 보려면 --dry-run.
 
@@ -45,8 +45,8 @@ MODES = ("core", "full")
 MODE_LABELS = {"core": "핵심 모드", "full": "전체 모드"}
 SKILLS = ("design", "redesign")
 REQUIRED_KEYS = ("id", "skill", "request", "mode", "answers", "max_turns", "expected")
-STATE_FILE = ".zhuzh-eval-state.json"
-PROTOCOL = "zhuzh-eval-dialogue/v1"
+STATE_FILE = ".dadeum-eval-state.json"
+PROTOCOL = "dadeum-eval-dialogue/v1"
 DECISION_KEYS = ("id", "type", "scope_version")
 RESPONSE_STATUSES = {"answered", "delegated", "partial", "empty", "cancelled",
                      "rejected", "status_query", "stopped", "scope_change"}
@@ -183,7 +183,7 @@ def load_scenarios(directory: Path = SCENARIO_DIR, only: Iterable[str] | None = 
 
 
 def build_initial_prompt(scenario: dict, mode: str) -> str:
-    return f"$zhuzh:{scenario['skill']} {scenario['request']}\n\n진행 모드: {MODE_LABELS[mode]}"
+    return f"$dadeum:{scenario['skill']} {scenario['request']}\n\n진행 모드: {MODE_LABELS[mode]}"
 
 
 def decision_key(decision: Any) -> tuple[str, str, str]:
@@ -196,7 +196,7 @@ def decision_key(decision: Any) -> tuple[str, str, str]:
 def protocol_prompt(prompt: str, nonce: str, scenario: dict) -> str:
     # Test instrumentation only: never add this protocol to product-user flows.
     identities = [cp["decision"] for cp in scenario.get("dialogue", {}).get("checkpoints", [])]
-    return (prompt + f"\n\n[Evaluator instrumentation, not user approval]\nZHUZH_EVAL_NONCE={nonce}\n"
+    return (prompt + f"\n\n[Evaluator instrumentation, not user approval]\nDADEUM_EVAL_NONCE={nonce}\n"
             f"Before ending this turn write {STATE_FILE} as JSON: "
             f'{{"protocol":"{PROTOCOL}","nonce":"{nonce}","state":"waiting|completed|stopped|unverified",'
             '"pending":[{"id":"...","type":"...","scope_version":"...",'
@@ -778,7 +778,7 @@ def run_scenario(scenario: dict, mode: str, args: argparse.Namespace, run_dir: P
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="zhuzh 평가 러너 (codex exec)")
+    parser = argparse.ArgumentParser(description="dadeum 평가 러너 (codex exec)")
     parser.add_argument("--scenario", action="append", default=[],
                         help="시나리오 id 또는 파일 이름(확장자 제외). 반복 가능. 생략 시 전체")
     parser.add_argument("--scenario-dir", type=Path, default=SCENARIO_DIR,

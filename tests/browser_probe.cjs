@@ -69,7 +69,7 @@ async function stopBrowser(child) {
 
 async function runProbe({browser, fixture, profileParent = os.tmpdir(), signal,
   startupTimeoutMs = 25000, connectTimeoutMs = 3000}) {
-  const profile = await fs.mkdtemp(path.join(profileParent, 'zhuzh-browser-test-'));
+  const profile = await fs.mkdtemp(path.join(profileParent, 'dadeum-browser-test-'));
   const waiting = new Map(), errors = [];
   let child, ws, spawnError, failure, serial = 0;
   const failPending = error => {
@@ -86,7 +86,7 @@ async function runProbe({browser, fixture, profileParent = os.tmpdir(), signal,
       '--user-data-dir=' + profile, 'about:blank'],
     {stdio: 'ignore', windowsHide: true, detached: process.platform !== 'win32'});
     child.on('error', error => { spawnError = Error('Browser launch failed: ' + error.message); });
-    if (child.pid) await fs.writeFile(path.join(profile, 'zhuzh-browser-pid'), String(child.pid));
+    if (child.pid) await fs.writeFile(path.join(profile, 'dadeum-browser-pid'), String(child.pid));
     let port;
     const startupDeadline = Date.now() + startupTimeoutMs;
     while (Date.now() < startupDeadline) {
@@ -176,7 +176,7 @@ if (require.main === module) {
   process.on('SIGTERM', onSigterm);
   process.on('SIGINT', onSigint);
   runProbe({browser: process.argv[2], fixture: process.argv[3],
-    profileParent: process.env.ZHUZH_BROWSER_PROFILE_PARENT || os.tmpdir(), signal: controller.signal})
+    profileParent: process.env.DADEUM_BROWSER_PROFILE_PARENT || os.tmpdir(), signal: controller.signal})
     .then(payload => process.stdout.write(JSON.stringify(payload)))
     .catch(error => { console.error(error.message); process.exitCode = 1; })
     .finally(() => {

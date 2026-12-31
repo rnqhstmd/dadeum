@@ -24,7 +24,7 @@ PR은 최신 `origin/main`의 `48adf4e`를 기준으로 별도 작업 브랜치�
 - 변경한 네 스킬의 기존 YAML frontmatter는 HEAD와 동일함을 확인했다.
 - skill-creator `quick_validate.py`는 Windows 기본 cp949에서 UTF-8 문서를 읽지 못해 `python -X utf8`로 실행했다.
 - `creative-production`, `creative-review`는 원본 그대로 검증을 통과했다.
-- `zhuzh:design`, `zhuzh:redesign`은 기존 Claude용 `argument-hint`를 공통 검증기가 지원하지 않아 직접 실행이 실패했다. HEAD의 변경 전 원본도 같은 오류임을 재현했다. 최신 main의 description에 있는 호출 예시 꺾쇠도 공통 검증기는 허용하지 않는다. 배포 파일의 메타데이터는 보존하고, 임시 복사본에서 `argument-hint`와 description의 예시 꺾쇠만 제외한 공통 형식 검사는 네 스킬 모두 통과했다. 이를 전체 Codex 설치 호환성 통과로 표현하지 않는다.
+- `dadeum:design`, `dadeum:redesign`은 기존 Claude용 `argument-hint`를 공통 검증기가 지원하지 않아 직접 실행이 실패했다. HEAD의 변경 전 원본도 같은 오류임을 재현했다. 최신 main의 description에 있는 호출 예시 꺾쇠도 공통 검증기는 허용하지 않는다. 배포 파일의 메타데이터는 보존하고, 임시 복사본에서 `argument-hint`와 description의 예시 꺾쇠만 제외한 공통 형식 검사는 네 스킬 모두 통과했다. 이를 전체 Codex 설치 호환성 통과로 표현하지 않는다.
 - 공개 목록 ID의 유일성, 225+30개 확인 성공·82개 실패 상태, 근거 지도의 50개 영상 참조, 판단 근거로 연결한 49개와 불충분 1개, 전사 일부 2개, 전문·본편 프레임 검사 0개 표기의 일관성을 검사했다.
 - 변경 문서의 로컬 링크와 근거 ID, 인벤토리 URL의 영상 ID 일치 여부를 검사했다.
 - `git diff --check`로 공백 오류를 확인했다.
@@ -36,7 +36,7 @@ PR은 최신 `origin/main`의 `48adf4e`를 기준으로 별도 작업 브랜치�
 | 대상 | 직접 확인한 결과 | 한계·판정 |
 |---|---|---|
 | Codex CLI 0.160.0 격리 설치 | 임시 `CODEX_HOME`에서 로컬 마켓플레이스 등록 → 플러그인 설치 → 목록 확인 성공. 여섯 스킬과 DESIGN-JUDGMENT·출처 지도, 총 8개 파일의 SHA-256이 현재 소스와 일치 | 패키징·참조 동봉 확인. 기존 사용자 설치와 캐시는 변경하지 않음 |
-| Claude Code 2.1.300, 로컬 `--plugin-dir` | 도구 로그에서 zhuzh:redesign·DESIGN-JUDGMENT·REVIEW-AXES·creative-review·HOST-COMPAT·REDESIGN-INTERVIEW·UI-QUALITY·ANTI-TELL 및 이미지·HTML의 Read 확인. 과업과 무관한 배너, 마감 신호, 요청 상세 진입, 활성 메뉴를 D-01~04로 진단하고 축 A/B를 별도 절로 보고. Major/Minor는 과업에 미칠 영향으로 판정하고, 영향은 휴리스틱 추정으로 표시. 브랜드색 자체나 카드 개수를 결함으로 만들지 않음. 종료/리디자인/polish 선택을 제시하고 수정하지 않음 | 새 판단 절차·필수 검수 참조·축별 보고·수정 전 선택 확인. 한 화면의 점검 전용 요청으로, 제작·수정·전체 검수 계약 통과까지 판정하지 않음 |
+| Claude Code 2.1.300, 로컬 `--plugin-dir` | 도구 로그에서 dadeum:redesign·DESIGN-JUDGMENT·REVIEW-AXES·creative-review·HOST-COMPAT·REDESIGN-INTERVIEW·UI-QUALITY·ANTI-TELL 및 이미지·HTML의 Read 확인. 과업과 무관한 배너, 마감 신호, 요청 상세 진입, 활성 메뉴를 D-01~04로 진단하고 축 A/B를 별도 절로 보고. Major/Minor는 과업에 미칠 영향으로 판정하고, 영향은 휴리스틱 추정으로 표시. 브랜드색 자체나 카드 개수를 결함으로 만들지 않음. 종료/리디자인/polish 선택을 제시하고 수정하지 않음 | 새 판단 절차·필수 검수 참조·축별 보고·수정 전 선택 확인. 한 화면의 점검 전용 요청으로, 제작·수정·전체 검수 계약 통과까지 판정하지 않음 |
 | Codex CLI 0.160.0, 소스 직접 읽기 | 이미지 확인 후 `Get-Content`가 `blocked by policy`로 거부됨. 스킬과 HTML을 읽지 못했다고 응답에 명시 | 스킬 직접 읽기·전체 적용 판정 보류. 플러그인 결함이나 정상 동작으로 단정하지 않음 |
 | 같은 Codex CLI, 본문 제공 방식 | 명령 실행 없이 스킬·참조 9개와 HTML을 입력에 제공하고 이미지를 첨부. 축 A/B를 나누고 D-01~04의 관찰·과업 영향·변경 방향·확인 기준을 연결. 유지 조건, 미검증 상태와 종료/리디자인/polish 선택을 명시. 호출 로그에 도구 사용 없음 | 지침을 제공했을 때의 해석·적용만 확인. 자동 스킬 발견·참조 파일 직접 로드·제작 완료까지의 검증을 대신하지 않음 |
 

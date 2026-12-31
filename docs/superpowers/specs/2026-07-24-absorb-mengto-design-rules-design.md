@@ -1,7 +1,7 @@
 # MengTo/Skills 디자인 규칙 흡수(Absorb MengTo Design Rules) 설계
 
 - **일자**: 2026-07-24
-- **대상**: zhuzh 제작·검수·프롬프트·시각 크래프트 레이어
+- **대상**: dadeum 제작·검수·프롬프트·시각 크래프트 레이어
 - **상태**: 승인됨(B 균형안 채택) — 브랜치 `feat/absorb-mengto-rules`
 - **버전 영향**: 0.6.0 → 0.7.0 (사용자향 능력 추가 = minor)
 
